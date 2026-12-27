@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7c80">
+<title>مسیر بندگی</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+:root{--bg:#eef0f7;--bg-soft:#e8ebf6;--card:#fff;--text:#161a37;--muted:#646d8e;--border:#dde1ef;--primary:#0f7c80;--primary-dark:#222f78;--primary-light:#e4e8f8;--primary-glow:rgba(47,63,158,.18);--accent:#e3a72f;--danger:#c8344a;--warning:#d98a0b;--radius:14px;--radius-lg:16px;--radius-full:999px;--transition:all .16s ease;--side:#fff;--ink:#12163a;--shadow-md:0 8px 24px rgba(22,26,55,.1);--shadow-lg:0 24px 64px rgba(22,26,55,.22);--display:'Noto Kufi Arabic','Vazirmatn',Tahoma,sans-serif;--nav-w:238px;--top-h:60px;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-opacity='.12'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+[data-theme=dark]{--bg:#0b0e22;--bg-soft:#11152f;--card:#141938;--text:#e8ebfb;--muted:#8d95bf;--border:#232a54;--primary-light:#1c2352;--side:#10142d;--shadow-md:0 8px 24px rgba(0,0,0,.45);--shadow-lg:0 24px 64px rgba(0,0,0,.6)}
+body.view-admin{--primary:#0f766e;--primary-dark:#0a5550;--primary-light:#d9f0ed;--primary-glow:rgba(15,118,110,.2)}
+[data-theme=dark] body.view-admin{--primary-light:#0f322e}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:14.5px;min-height:100dvh;--pt:var(--primary-dark)}
+[data-theme=dark] body{--pt:color-mix(in srgb,var(--primary) 45%,#fff)}
+h1,h2,.card-title,.stat-value,.hero-stat b,.modal-title{font-family:var(--display)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}.text-sm{font-size:12px}.text-xs{font-size:11px}.fw-bold{font-weight:700}
+.mt-1{margin-top:8px}.mt-2{margin-top:14px}.mb-1{margin-bottom:8px}.mb-2{margin-bottom:14px}
+.storage-banner{position:fixed;top:70px;left:14px;z-index:300;max-width:min(380px,calc(100vw - 28px));padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-md)}
+.storage-banner.warning{background:#fff4d6;color:#6b4300;border:1px solid #f0cf7a}
+.storage-banner.danger{background:#fde4e8;color:#8f1d2e;border:1px solid #f3a7b3}
+.save-indicator{width:9px;height:9px;border-radius:50%;background:#22a06b;flex-shrink:0}
+.save-indicator.warning{background:#e0a100}.save-indicator.danger{background:var(--danger)}
+
+/* gate */
+.gate{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.gate-panel{display:flex;flex-direction:column;justify-content:center;padding:36px clamp(22px,6vw,72px);max-width:640px;width:100%;margin-inline:auto}
+.gate-brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.gate-brand b{display:block;font:700 17px var(--display)}.gate-brand span{font-size:12px;color:var(--muted)}
+.gate-art{position:relative;overflow:hidden;background:var(--primary-dark) var(--pat);color:#fff;display:flex;align-items:flex-end;padding:56px}
+.gate-art::before,.gate-art::after{content:'';position:absolute;width:380px;height:380px;left:-100px;top:-100px;border:1.5px solid rgba(227,167,47,.6)}
+.gate-art::after{transform:rotate(45deg)}
+.art-copy{position:relative;max-width:420px}
+.art-copy h2{font-size:30px;line-height:1.7;font-weight:700}.art-copy p{margin-top:12px;opacity:.82}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg-soft);border-radius:12px;padding:4px;margin-bottom:26px}
+.seg button{border:0;background:none;padding:10px;border-radius:9px;font-weight:600;color:var(--muted);cursor:pointer;font-size:14px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(22,26,55,.12)}
+.gview h1{font-size:24px;line-height:1.6;font-weight:700;margin-bottom:4px}
+.lead{color:var(--muted);font-size:13.5px;margin-bottom:22px;max-width:46ch}
+.fld{display:block;margin-bottom:14px}.fld>span{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:.8fr 1.3fr 1fr;gap:8px}
+.cta{width:100%;padding:14px;border:0;border-radius:12px;background:var(--primary);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;transition:var(--transition)}
+.cta:hover{background:var(--primary-dark)}
+.linkbtn{background:none;border:0;color:var(--pt);font-weight:600;font-size:13px;cursor:pointer;margin-top:22px;align-self:flex-start;padding:6px 0}
+.state{text-align:center;padding:10px 0}
+.state h1{margin:16px 0 6px}.state .lead{margin-inline:auto}
+.state-mark{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin:0 auto;background:var(--primary-light);color:var(--pt)}
+.state-mark.ok{background:#d9f3e6;color:#13734b}.state-mark.no{background:#fde4e8;color:var(--danger)}
+.ring{width:30px;height:30px;border:3px solid var(--primary-light);border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.facts{border:1px solid var(--border);border-radius:12px;margin:0 0 18px;text-align:start}
+.facts div{display:flex;justify-content:space-between;padding:10px 14px;font-size:13px}.facts div+div{border-top:1px solid var(--border)}
+.state .cta+.cta,.state .cta+.linkbtn{margin-top:10px}
+
+/* shell */
+.topbar{position:sticky;top:0;z-index:60;height:var(--top-h);background:var(--card);border-bottom:1px solid var(--border);padding:0 18px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.brand-logo{width:38px;height:38px;border-radius:11px;background:var(--primary);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.brand-text{min-width:0}.brand-text h1{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.brand-text p{font-size:11px;color:var(--muted);line-height:1.4}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{background:var(--primary-light);border-color:var(--primary)}
+.switch-panel-btn{background:var(--primary);color:#fff;border:0;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.user-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 12px 3px 4px;max-width:180px;cursor:pointer}
+.user-pill:hover{background:var(--primary-light)}
+.avatar-sm,.chat-avatar{border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.avatar-sm{width:28px;height:28px;font-size:12px}
+.uname{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.edit-hint{display:none}
+body.view-admin .topbar{background:var(--primary-dark);color:#fff;border-color:transparent}
+body.view-admin .brand-text p{color:rgba(255,255,255,.72)}
+body.view-admin .brand-logo{background:rgba(255,255,255,.16)}
+body.view-admin .icon-btn,body.view-admin .user-pill{border-color:rgba(255,255,255,.25);color:#fff}
+body.view-admin .icon-btn:hover,body.view-admin .user-pill:hover{background:rgba(255,255,255,.14)}
+body.view-admin .switch-panel-btn{background:rgba(255,255,255,.18)}
+
+.tabs{position:fixed;top:var(--top-h);bottom:0;right:0;width:var(--nav-w);z-index:50;background:var(--side);border-left:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.tab{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;background:none;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;position:relative;text-align:start;white-space:nowrap}
+.tab:hover{background:var(--bg-soft);color:var(--text)}
+.tab.active{background:var(--primary-light);color:var(--pt);font-weight:700}
+.tab.active::before{content:'';position:absolute;inset-block:9px;inset-inline-start:-12px;width:3px;border-radius:3px;background:var(--primary)}
+.tab .ico{display:grid;flex-shrink:0}
+.tab .badge{margin-inline-start:auto;background:var(--danger);color:#fff;font-size:10.5px;font-weight:700;padding:0 7px;border-radius:var(--radius-full);line-height:1.7}
+#memberPanel,#adminPanel,#appShell>footer{margin-right:var(--nav-w)}
+.main{max-width:980px;margin:0 auto;padding:26px 28px 56px}
+.page{display:none}.page.active{display:block}
+footer{text-align:center;padding:18px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border)}
+
+/* content */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+.card-title::before{content:'';width:8px;height:8px;background:var(--accent);transform:rotate(45deg);flex-shrink:0}
+.card-title .emoji{display:none}
+.card-sub{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+.hero{position:relative;overflow:hidden;background:var(--primary-dark) var(--pat);color:#fff;border-radius:18px;padding:26px 26px 22px;margin-bottom:14px}
+.hero::after{content:'';position:absolute;width:210px;height:210px;left:-60px;top:-70px;border:1.5px solid rgba(227,167,47,.65);transform:rotate(45deg)}
+.hero::before{content:'';position:absolute;width:210px;height:210px;left:-60px;top:-70px;border:1.5px solid rgba(227,167,47,.65)}
+.hero-content,.hero>*{position:relative;z-index:1}
+.hero h2{font-size:clamp(20px,3.4vw,27px);font-weight:700;line-height:1.6}
+.hero-date{font-size:13px;opacity:.82}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.hero-stat{padding:14px 0 0}.hero-stat+.hero-stat{border-inline-start:1px solid rgba(255,255,255,.2);padding-inline-start:18px}
+.hero-stat b{display:block;font-size:28px;font-weight:700;line-height:1.4}.hero-stat span{font-size:12px;opacity:.82}
+.daily-msg{background:color-mix(in srgb,var(--accent) 14%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));border-inline-start:4px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin-bottom:14px}
+.dm-title{font-size:12px;color:var(--muted);font-weight:600}.dm-text{font-size:14.5px;font-weight:600}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat-card{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--bg-soft)}
+.stat-icon{display:none}.stat-value{font-size:24px;font-weight:700;line-height:1.4}.stat-label{font-size:12px;color:var(--muted)}
+.verse-box{text-align:center;padding:22px 12px;border-block:1px solid var(--border)}
+.verse-ar{font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:26px;line-height:2.2;font-weight:500;color:var(--pt);direction:rtl}
+.verse-fa{font-size:14px;margin:6px 0}.verse-src{font-size:12px;color:var(--muted)}
+.hadith-box{border-inline-start:3px solid var(--accent);padding:4px 16px}
+.hadith-text{font-size:14.5px;line-height:2.1;font-weight:500}.hadith-src{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--primary);color:#fff;border:0;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:var(--transition)}
+.btn:hover{background:var(--primary-dark)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-secondary{background:var(--bg-soft);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{background:var(--primary-light);color:var(--pt)}
+.btn-ghost{background:none;color:var(--pt);border:1px solid var(--border)}.btn-ghost:hover{background:var(--primary-light)}
+.btn-danger{background:var(--danger)}.btn-danger:hover{background:#a52639}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:8px}
+.input,.select,.textarea{width:100%;max-width:100%;font:inherit;font-size:14px;padding:10px 13px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);outline:none;transition:var(--transition)}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.textarea{resize:vertical;line-height:1.9;min-height:76px}.select{cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.input,.row>.select{flex:1;min-width:130px}
+.prayer-item{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--border)}.prayer-item:last-child{border:0}
+.pr-name{font-weight:600;display:flex;align-items:center;gap:9px}.pr-name .dot{width:7px;height:7px;background:var(--primary);transform:rotate(45deg)}
+@media(min-width:620px){.prayer-item{grid-template-columns:140px 1fr;align-items:center}}
+.check-list{display:flex;flex-direction:column}
+.check-item{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.check-item:hover{background:var(--bg-soft)}.check-item.checked{background:var(--primary-light)}
+.check-item input{appearance:none;width:20px;height:20px;border:1.8px solid var(--muted);border-radius:6px;flex-shrink:0;cursor:pointer;display:grid;place-items:center}
+.check-item input:checked{background:var(--primary);border-color:var(--primary)}
+.check-item input:checked::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.check-title{flex:1;font-weight:500}.pts{font-size:11.5px;font-weight:700;color:var(--pt);background:var(--primary-light);padding:1px 9px;border-radius:var(--radius-full)}
+.check-item.checked .pts{background:var(--card)}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px}.mini-row:last-child{border:0}
+.pill{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:var(--radius-full);white-space:nowrap}
+.pill-ok{background:var(--primary-light);color:var(--pt)}.pill-no,.pill-member{background:var(--bg-soft);color:var(--muted)}
+.pill-admin,.pill-reply{background:var(--primary);color:#fff}.pill-super{background:var(--accent);color:#2b1d00}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:6px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
+.bar{width:100%;background:var(--primary);border-radius:5px 5px 2px 2px;min-height:4px;opacity:.85}.bar.high{background:var(--accent);opacity:1}
+.col-label{font-size:10.5px;color:var(--muted)}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.cal-cell{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:11px;font-weight:600;background:var(--bg-soft);color:var(--muted)}
+.cal-cell.l1{background:color-mix(in srgb,var(--primary) 16%,var(--card));color:var(--text)}
+.cal-cell.l2{background:color-mix(in srgb,var(--primary) 34%,var(--card));color:var(--text)}
+.cal-cell.l3{background:color-mix(in srgb,var(--primary) 66%,var(--card));color:#fff}.cal-cell.l4{background:var(--primary);color:#fff}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 10px;text-align:start;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--bg-soft)}
+tbody tr.me{background:var(--primary-light)}tbody tr.me td{font-weight:700;color:var(--pt)}tbody tr:last-child td{border:0}
+.rk{font-family:var(--display);font-weight:700;color:var(--muted)}.rk.r1{color:#b7791f}.rk.r2{color:#7b8499}.rk.r3{color:#a0643a}
+.chat-wrapper{display:flex;flex-direction:column;height:480px;max-height:70dvh;background:var(--bg-soft);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.chat-msg{display:flex;gap:8px;align-items:flex-start}.chat-msg.own{flex-direction:row-reverse}
+.chat-avatar{width:32px;height:32px;font-size:12px}.chat-body{display:flex;flex-direction:column;max-width:78%}.chat-msg.own .chat-body{align-items:flex-end}
+.chat-name{font-size:11px;font-weight:600;color:var(--muted);padding:0 4px}
+.chat-bubble{background:var(--card);padding:8px 13px;border-radius:12px 12px 12px 3px;font-size:13.5px;line-height:1.8;word-break:break-word;position:relative;border:1px solid var(--border)}
+.chat-msg.own .chat-bubble{background:var(--primary);color:#fff;border-color:transparent;border-radius:12px 12px 3px 12px}
+.chat-time{font-size:10.5px;color:var(--muted);padding:0 4px}
+.chat-del{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;background:var(--danger);color:#fff;border:0;font-size:13px;cursor:pointer;display:none;place-items:center;line-height:1}.chat-bubble:hover .chat-del{display:grid}
+.chat-sys{align-self:center;font-size:11.5px;color:var(--muted);padding:3px 12px;border:1px dashed var(--border);border-radius:var(--radius-full)}
+.chat-input{display:flex;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--border);align-items:flex-end}
+.chat-input textarea{flex:1;border:1.5px solid var(--border);border-radius:12px;padding:8px 13px;font:inherit;font-size:13.5px;background:var(--bg-soft);color:var(--text);outline:none;resize:none;max-height:100px;min-height:40px}
+.chat-input textarea:focus{border-color:var(--primary)}
+.chat-send{width:40px;height:40px;border-radius:11px;background:var(--primary);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;flex-shrink:0}.chat-send svg{transform:scaleX(-1)}
+.chat-empty,.chat-locked,.empty{text-align:center;padding:26px 14px;color:var(--muted);font-size:13px}
+.chat-locked{border:1px dashed var(--border);border-radius:12px}.big:empty{display:none}
+.feedback-intro{background:var(--primary-light);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.feedback-intro-title{font-size:13.5px;font-weight:700;color:var(--pt);margin-bottom:4px}.feedback-intro-desc{font-size:12.5px;color:var(--muted)}
+.feedback-thread{padding:16px 0;border-bottom:1px solid var(--border)}.feedback-thread:last-child{border:0}
+.feedback-thread-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.feedback-thread-name{font-weight:700;font-size:13.5px}.feedback-thread-time{font-size:11.5px;color:var(--muted);margin-inline-start:auto}
+.feedback-thread-body{background:var(--bg-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.9;border-inline-start:3px solid var(--primary);word-break:break-word}
+.feedback-reply-box{margin-top:10px;background:var(--primary-light);border-radius:10px;padding:12px 14px;border-inline-start:3px solid var(--accent)}
+.feedback-reply-head{font-size:12px;font-weight:700;color:var(--pt);margin-bottom:4px}.feedback-reply-body{font-size:13.5px;word-break:break-word}.feedback-reply-meta{font-size:11px;color:var(--muted);margin-top:6px}
+.feedback-reply-form{margin-top:10px}.feedback-reply-form textarea{margin-bottom:8px}.feedback-reply-actions,.feedback-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.req{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--border)}.req:last-child{border:0}
+.req-name{font-weight:700;font-size:14.5px}.req-meta{display:flex;gap:2px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.req-act{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}.setting-row:last-child{border:0}
+.setting-info{flex:1}.setting-title{font-weight:700;font-size:14px}.setting-desc{font-size:12.5px;color:var(--muted)}
+.switch{position:relative;width:46px;height:26px;flex-shrink:0}.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;cursor:pointer;background:var(--border);border-radius:26px;transition:.2s}
+.slider::before{content:'';position:absolute;height:20px;width:20px;right:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--primary)}.switch input:checked+.slider::before{transform:translateX(-20px)}
+.sub-tabs{display:flex;gap:4px;flex-wrap:wrap}.sub-tab{flex:1;min-width:76px;padding:8px 10px;border:0;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;background:none;color:var(--muted)}
+.sub-tab:hover{background:var(--primary-light)}.sub-tab.active{background:var(--primary);color:#fff}
+.scroll-box{max-height:500px;overflow-y:auto}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,12,32,.55);backdrop-filter:blur(3px);z-index:400;display:none;align-items:center;justify-content:center;padding:16px}.modal-overlay.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:460px;width:100%;max-height:88dvh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}.modal-title{font-size:16px;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:8px;background:var(--bg-soft);border:0;color:var(--muted);cursor:pointer;font-size:18px}
+.modal-body{padding:14px 20px 18px;font-size:14px}.modal-actions{padding:0 20px 20px;display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ink,#12163a);color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);z-index:500;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100vw - 32px);border-inline-start:4px solid var(--accent)}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast .icon{display:none}
+.themes{display:flex;gap:10px;flex-wrap:wrap}.theme-dot{width:32px;height:32px;border-radius:9px;cursor:pointer}
+.theme-dot.active{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--text)}
+
+@media(max-width:860px){
+ #memberPanel,#adminPanel,#appShell>footer{margin-right:0}
+ .tabs{top:auto;bottom:0;left:0;right:0;width:auto;height:66px;flex-direction:row;gap:0;padding:4px 6px;border-left:0;border-top:1px solid var(--border);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+ .tab{flex-direction:column;gap:2px;width:auto;min-width:66px;padding:6px 8px;font-size:11px;justify-content:center;flex-shrink:0}
+ .tab.active::before{inset:0 22% auto;height:3px;width:auto;border-radius:0 0 3px 3px}
+ .tab .badge{position:absolute;top:2px;inset-inline-end:8px;margin:0;font-size:9.5px;padding:0 5px}
+ .main{padding:16px 14px 100px}footer{padding-bottom:84px}
+ .toast{bottom:84px}.storage-banner{top:auto;bottom:80px}
+ .gate{grid-template-columns:1fr}.gate-art{order:-1;min-height:96px;padding:0}.art-copy{display:none}
+ .gate-art::before,.gate-art::after{width:140px;height:140px;left:auto;right:28px;top:-20px}
+ .gate-panel{padding:26px 20px 40px}
+ .user-pill .uname{max-width:70px}.topbar{padding:0 12px}.switch-panel-btn{padding:7px 10px}
+ .hero{padding:22px 18px 18px}.hero-stat b{font-size:23px}.card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* رنگ‌بندی دورنگ: فیروزه‌ای و طلایی */
+:root{--bg:#f3faf9;--bg-soft:#e6f4f2;--card:#fff;--text:#123b3d;--muted:#527274;--border:#cfe7e4;--side:#fff;--ink:#123b3d;--accent:#e0a93b}
+[data-theme=dark]{--bg:#17292e;--bg-soft:#1e343a;--card:#223b41;--text:#f2fbfa;--muted:#b7d3d2;--border:#3b5c62;--side:#1d3238;--primary-light:#2c4e53}
+[data-theme=dark] .input,[data-theme=dark] .select,[data-theme=dark] .textarea{background:#1a3035;border-color:#4d7278}
+.hero,.gate-art{background-color:#0f6f73}
+.hero>.hero-art{position:absolute;left:14px;top:12px;width:104px;z-index:0;pointer-events:none}
+.hero h2,.hero-date{padding-left:100px}
+.gate-icons{display:flex;justify-content:space-around;background:var(--bg-soft);border:1px solid var(--border);border-radius:18px;padding:10px;margin-bottom:20px}
+.gate-icons svg{width:76px;height:64px}
+.emoji svg{width:34px;height:30px;vertical-align:middle;margin-inline-end:6px}
+.a-float{animation:flo 3.5s ease-in-out infinite}
+.a-glow{animation:glo 2.6s ease-in-out infinite;transform-origin:40px 24px}
+.a-page{animation:pg 4s ease-in-out infinite;transform-origin:40px 40px}
+.a-swing{animation:sw 3s ease-in-out infinite;transform-origin:40px 4px}
+@keyframes flo{50%{transform:translateY(-4px)}}
+@keyframes glo{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.7;transform:scale(1.1)}}
+@keyframes pg{0%,30%{transform:scaleX(1)}70%,100%{transform:scaleX(-1)}}
+@keyframes sw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){[class^=a-]{animation:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-view="login">
+
+<div id="storageBanner" class="storage-banner hidden"></div>
+
+<div id="loginScreen" class="gate">
+  <section class="gate-panel">
+    <div class="gate-brand"><div class="brand-logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/></svg></div><div><b>مسیر بندگی</b><span>سامانه جامع عبادت و خودسازی</span></div></div>
+    <div class="seg" id="seg"><button id="segReq" class="on" onclick="showLoginForm('req')">درخواست عضویت</button><button id="segIn" onclick="showLoginForm('login')">ورود</button></div>
+
+    <form id="reqView" class="gview" onsubmit="submitRequest();return false" novalidate>
+      <h1>عضویت در مسیر بندگی</h1>
+      <p class="lead">مشخصات خود را بفرستید. بعد از تأیید مدیر، می‌توانید وارد شوید.</p>
+      <div class="grid2"><label class="fld"><span>نام</span><input id="rqFirst" class="input" maxlength="30" autocomplete="given-name"></label><label class="fld"><span>نام خانوادگی</span><input id="rqLast" class="input" maxlength="30" autocomplete="family-name"></label></div>
+      <label class="fld"><span>شماره موبایل</span><input id="rqPhone" class="input" dir="ltr" inputmode="tel" placeholder="09123456789" autocomplete="tel"></label>
+      <div class="fld"><span>تاریخ تولد (شمسی)</span><div class="grid3"><select id="rqBD" class="select" aria-label="روز"></select><select id="rqBM" class="select" aria-label="ماه"></select><select id="rqBY" class="select" aria-label="سال"></select></div></div>
+      <button class="cta" type="submit">ارسال درخواست</button>
+    </form>
+
+    <form id="loginView" class="gview hidden" onsubmit="loginMember();return false" novalidate>
+      <h1>ورود اعضا</h1>
+      <p class="lead">با شماره موبایل و تاریخ تولدی که در درخواست ثبت کرده‌اید وارد شوید.</p>
+      <label class="fld"><span>شماره موبایل</span><input id="lgPhone" class="input" dir="ltr" inputmode="tel" placeholder="09123456789"></label>
+      <div class="fld"><span>تاریخ تولد (شمسی)</span><div class="grid3"><select id="lgBD" class="select" aria-label="روز"></select><select id="lgBM" class="select" aria-label="ماه"></select><select id="lgBY" class="select" aria-label="سال"></select></div></div>
+      <button class="cta" type="submit">ورود</button>
+    </form>
+
+    <div id="pendingView" class="gview hidden"><div id="pendingBox"></div></div>
+
+    <form id="adminView" class="gview hidden" onsubmit="loginAdmin();return false" novalidate>
+      <h1>ورود مدیران</h1>
+      <p class="lead">مدیر را انتخاب کنید و رمز خودتان را وارد کنید.</p>
+      <label class="fld"><span>مدیر</span><select id="adIdent" class="select"></select></label>
+      <label class="fld"><span>رمز</span><input id="adCode" type="password" class="input" autocomplete="current-password"></label>
+      <button class="cta" type="submit">ورود به پنل مدیریت</button>
+    </form>
+
+    <button class="linkbtn" id="adminLink" type="button">ورود مدیران</button>
+  </section>
+  <aside class="gate-art" aria-hidden="true"><div class="art-copy"><h2>عبادت و اخلاق روزانهٔ شما، یک‌جا ثبت و پیگیری می‌شود</h2><p>نمازها، مستحبات و جدول اخلاق را هر روز علامت بزنید و روند رشد خود را در گروه ببینید.</p></div></aside>
+</div>
+
+<div id="appShell" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/></svg></div>
+      <div class="brand-text">
+        <h1 id="brandName">مسیر بندگی</h1>
+        <p id="brandSubtitle">پنل اعضا</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="switch-panel-btn hidden" id="switchPanelBtn"></button>
+      <span class="save-indicator" id="saveIndicator" title="وضعیت ذخیره‌سازی"></span>
+      <button class="icon-btn" id="themeBtn" title="تغییر حالت"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+      <div class="user-pill" id="userPill" onclick="openEditNameModal()" title="برای ویرایش نام کلیک کنید">
+        <div class="avatar-sm" id="currentAvatar">م</div>
+        <span class="uname" id="currentName">کاربر</span>
+        <span class="edit-hint"></span>
+      </div>
+      <button class="icon-btn" id="logoutBtn" title="خروج"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></button>
+    </div>
+  </header>
+
+  <div id="memberPanel">
+    <nav class="tabs" id="memberTabs"></nav>
+    <main class="main">
+      <section id="m-home" class="page active"></section>
+      <section id="m-today" class="page"><div id="m-days"></div><div id="m-prayer"></div>
+      <div id="m-worship"></div>
+      <div id="m-ethics"></div></section>
+      <section id="m-group" class="page"></section>
+      <section id="m-feedback" class="page"></section>
+      <section id="m-reports" class="page"></section>
+    </main>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <nav class="tabs admin-tabs" id="adminTabs"></nav>
+    <main class="main">
+      <section id="a-dashboard" class="page active"></section>
+      <section id="a-requests" class="page"></section>
+      <section id="a-members" class="page"></section>
+      <section id="a-content" class="page"></section>
+      <section id="a-reports" class="page"></section>
+      <section id="a-chat" class="page"></section>
+      <section id="a-feedback" class="page"></section>
+      <section id="a-settings" class="page"></section>
+      <section id="a-backup" class="page"></section>
+    </main>
+  </div>
+
+  <footer>
+    مسیر بندگی — سامانه جامع عبادت و خودسازی
+  </footer>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="icon"></span>
+  <span id="toastText"></span>
+</div>
+
+<script>
+'use strict';
+
+/* ============ STORAGE ============ */
+const Storage = {
+  mode: 'memory', _mem: {}, errors: [],
+  test(){
+    const k = '__mb_test__' + Date.now();
+    try { window.localStorage.setItem(k, '1'); if (window.localStorage.getItem(k) === '1'){ window.localStorage.removeItem(k); this.mode = 'local'; return 'local'; } } catch(e){ this.errors.push({ mode:'localStorage', error:e.message }); }
+    try { window.sessionStorage.setItem(k, '1'); if (window.sessionStorage.getItem(k) === '1'){ window.sessionStorage.removeItem(k); this.mode = 'session'; return 'session'; } } catch(e){ this.errors.push({ mode:'sessionStorage', error:e.message }); }
+    this.mode = 'memory'; return 'memory';
+  },
+  set(key, value){ try { const json = JSON.stringify(value); if (this.mode === 'local'){ window.localStorage.setItem(key, json); return true; } if (this.mode === 'session'){ window.sessionStorage.setItem(key, json); return true; } this._mem[key] = json; return true; } catch(e){ try { this._mem[key] = JSON.stringify(value); return true; } catch(e2){ return false; } } },
+  get(key){ try { if (this.mode === 'local') return window.localStorage.getItem(key); if (this.mode === 'session') return window.sessionStorage.getItem(key); return this._mem[key] || null; } catch(e){ return null; } }
+};
+Storage.test();
+
+/* ============ UTILS ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const fa = n => String(n ?? '').replace(/\d/g, d => FA_DIGITS[+d]);
+const pad2 = n => String(n).padStart(2, '0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function debounce(fn, ms){ let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+function shade(hex, amt){ const n = parseInt(hex.slice(1), 16); let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; if (amt > 0){ r += (255-r)*amt; g += (255-g)*amt; b += (255-b)*amt; } else { r *= 1+amt; g *= 1+amt; b *= 1+amt; } return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`; }
+let toastTimer;
+function toast(msg, icon = ''){ const el = $('#toast'); if (!el) return; el.querySelector('.icon').textContent = icon; $('#toastText').textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400); }
+
+/* ============ MODAL ============ */
+function openModal({ title, body, actions = [] }){
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = body;
+  const el = $('#modalActions'); el.innerHTML = '';
+  actions.forEach(a => { const b = document.createElement('button'); b.className = 'btn ' + (a.variant || ''); b.textContent = a.label; b.onclick = () => { const keep = a.onClick && a.onClick() === false; if (a.close !== false && !keep) closeModal(); }; el.appendChild(b); });
+  $('#modal').classList.add('show');
+}
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ============ DATES ============ */
+const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const HIJRI_MONTHS = ['محرم','صفر','ربیع‌الاول','ربیع‌الثانی','جمادی‌الاول','جمادی‌الثانی','رجب','شعبان','رمضان','شوال','ذی‌القعده','ذی‌الحجه'];
+function calendarParts(cal, date = new Date()){ try { const fmt = new Intl.DateTimeFormat('en-u-ca-' + cal, { year:'numeric', month:'numeric', day:'numeric' }); const p = {}; fmt.formatToParts(date).forEach(x => { if (x.type !== 'literal') p[x.type] = x.value; }); return { y: parseInt(p.year, 10), m: parseInt(p.month, 10), d: parseInt(p.day, 10) }; } catch(e){ return null; } }
+const jalali = (d = new Date()) => calendarParts('persian', d);
+const hijri = (d = new Date()) => calendarParts('islamic', d);
+function dayKey(d = new Date()){ const j = jalali(d); return j ? `${j.y}-${pad2(j.m)}-${pad2(j.d)}` : d.toISOString().slice(0, 10); }
+function prettyDate(d = new Date()){ const j = jalali(d); const wd = new Intl.DateTimeFormat('fa-IR', { weekday: 'long' }).format(d); return j ? `${wd}، ${fa(j.d)} ${JALALI_MONTHS[j.m-1]} ${fa(j.y)}` : wd; }
+function hijriLabel(d = new Date()){ const h = hijri(d); return h ? `${fa(h.d)} ${HIJRI_MONTHS[h.m-1]} ${fa(h.y)}` : ''; }
+function formatTime(ts){ return new Intl.DateTimeFormat('fa-IR', { hour:'2-digit', minute:'2-digit' }).format(new Date(ts)); }
+function formatDateTime(ts){ const d = new Date(ts); const j = jalali(d); const time = formatTime(ts); return j ? `${fa(j.d)}/${fa(j.m)} • ${time}` : time; }
+
+/* ============ CONSTANTS ============ */
+const STORAGE_KEY = 'masir-bandegi-v8';
+const SESSION_KEY = 'masir-session-v8';
+
+/* مدیران اولیه؛ مدیران بعدی را همین‌ها اضافه و مدیریت می‌کنند */
+const ADMINS = [
+  { key:'a1', first:'محمد علی', last:'شهیدی', name:'محمد علی شهیدی' },
+  { key:'a2', first:'حسن', last:'فاطمی', name:'حسن فاطمی' },
+  { key:'a3', first:'آقا', last:'خرمی', name:'آقا خرمی' }
+];
+const MAIN_ADMIN = null;
+const INITIAL_ADMIN_PASS = 'Modir@1404';
+
+const PRAYERS = [{ id:'fajr', name:'صبح' },{ id:'dhuhr', name:'ظهر' },{ id:'asr', name:'عصر' },{ id:'maghrib', name:'مغرب' },{ id:'isha', name:'عشاء' }];
+const PRAYER_OPTIONS = [{ v:10, label:'جماعت در اول وقت' },{ v:8, label:'جماعت در وقت' },{ v:6, label:'فرادی در اول وقت' },{ v:4, label:'فرادی در وقت' },{ v:2, label:'آخر وقت' },{ v:1, label:'قضا' },{ v:0, label:'انجام نشد' }];
+const DEFAULT_ETHICS = ['راستگویی','احترام به پدر و مادر','کمک به دیگران','کنترل خشم','غیبت نکردن','خوش‌رفتاری','رعایت حق‌الناس','امانت‌داری','حفظ زبان از بدگویی','گذشت و بخشش','کمک در کارهای خانه','محاسبه نفس'];
+const MUSTAHAB = [
+  { id:'namaz-shab', title:'نماز شب', points:10 },{ id:'namaz-avval', title:'نماز اول ماه', points:5 },{ id:'namaz-jafar', title:'نماز جعفر طیار', points:8 },
+  { id:'namaz-ghafila', title:'نماز غفیله', points:4 },{ id:'istighfar', title:'ذکر استغفار', points:3 },{ id:'salavat', title:'صلوات', points:3 },
+  { id:'tasbihat', title:'تسبیحات حضرت زهرا (س)', points:3 },{ id:'dua-faraj', title:'دعای فرج', points:3 },{ id:'dua-ahd', title:'دعای عهد', points:4 },
+  { id:'dua-kumayl', title:'دعای کمیل', points:5 },{ id:'dua-tavasol', title:'دعای توسل', points:4 },{ id:'hifz', title:'حفظ آیات قرآن', points:5 },
+  { id:'tadabbor', title:'تدبر در آیات', points:4 },{ id:'motalee', title:'مطالعه دینی', points:3 },{ id:'khanevade', title:'کمک در کارهای خانه', points:5 },
+  { id:'varzesh', title:'ورزش و سلامتی', points:3 }
+];
+const DEFAULT_MONTH_PROGRAMS = {
+  1: { name:'محرم', items:[{ id:'muh-rooze', title:'روزه مستحبی', points:10 },{ id:'muh-majles', title:'شرکت در مجلس عزاداری', points:10 },{ id:'muh-sadaqe', title:'صدقه', points:5 },{ id:'muh-komak', title:'کمک به دیگران', points:5 }]},
+  7: { name:'رجب', items:[{ id:'raj-rooze', title:'روزه مستحبی', points:15 },{ id:'raj-kumayl', title:'دعای کمیل', points:5 },{ id:'raj-omdaood', title:'دعای ام داوود', points:10 },{ id:'raj-sadaqe', title:'صدقه', points:5 },{ id:'raj-komak', title:'کمک به دیگران', points:10 },{ id:'raj-eteraf', title:'دعای عرفه', points:8 }]},
+  8: { name:'شعبان', items:[{ id:'sha-rooze', title:'روزه مستحبی', points:12 },{ id:'sha-monajat', title:'مناجات شعبانیه', points:8 },{ id:'sha-sadaqe', title:'صدقه', points:5 },{ id:'sha-mahdi', title:'دعا برای ظهور', points:5 }]},
+  9: { name:'رمضان', items:[{ id:'ram-rooze', title:'روزه', points:20 },{ id:'ram-joz', title:'تلاوت یک جزء قرآن', points:10 },{ id:'ram-iftar', title:'افطاری دادن', points:10 },{ id:'ram-ghadr', title:'احیای شب قدر', points:15 }]},
+  12:{ name:'ذی‌الحجه', items:[{ id:'dh-rooze', title:'روزه روز عرفه', points:15 },{ id:'dh-ghurban', title:'قربانی و اطعام', points:10 },{ id:'dh-takbir', title:'ذکر تکبیرات', points:5 }]}
+};
+const DEFAULT_VERSES = [
+  { ar:'إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ', fa:'همانا نماز از زشتی و ناپسند بازمی‌دارد.', src:'سوره عنکبوت، آیه ۴۵' },
+  { ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', fa:'آگاه باشید که تنها با یاد خدا دل‌ها آرام می‌گیرد.', src:'سوره رعد، آیه ۲۸' },
+  { ar:'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا', fa:'و هر کس از خدا پروا کند، خداوند راه نجاتی برایش فراهم می‌کند.', src:'سوره طلاق، آیه ۲' },
+  { ar:'إِنَّ اللَّهَ مَعَ الصَّابِرِينَ', fa:'همانا خداوند با شکیبایان است.', src:'سوره بقره، آیه ۱۵۳' },
+  { ar:'فَاذْكُرُونِي أَذْكُرْكُمْ', fa:'پس مرا یاد کنید تا شما را یاد کنم.', src:'سوره بقره، آیه ۱۵۲' },
+  { ar:'وَقُل رَّبِّ زِدْنِي عِلْمًا', fa:'و بگو: پروردگارا، بر دانش من بیفزای.', src:'سوره طه، آیه ۱۱۴' },
+  { ar:'إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ', fa:'همانا خداوند پاداش نیکوکاران را ضایع نمی‌کند.', src:'سوره توبه، آیه ۱۲۰' }
+];
+const DEFAULT_HADITHS = [
+  { text:'«الصَّلاةُ عَمودُ الدِّینِ»', src:'پیامبر اکرم (ص) — نماز ستون دین است.' },
+  { text:'«أَحَبُّ الأَعمالِ إِلَی اللهِ أَدْوَمُها وَ إِنْ قَلَّ»', src:'پیامبر اکرم (ص) — محبوب‌ترین کارها نزد خدا، پیوسته‌ترین آن‌هاست.' },
+  { text:'«خَیرُکُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَ عَلَّمَهُ»', src:'پیامبر اکرم (ص) — بهترین شما کسی است که قرآن را بیاموزد و بیاموزاند.' },
+  { text:'«الطُّهورُ شَطْرُ الْإِیمانِ»', src:'پیامبر اکرم (ص) — پاکیزگی، نیمی از ایمان است.' },
+  { text:'«قِیمَةُ کُلِّ امْرِئٍ ما یُحْسِنُهُ»', src:'امام علی (ع) — ارزش هر کس به اندازهٔ کاری است که نیکو انجام می‌دهد.' },
+  { text:'«مَنْ حاسَبَ نَفْسَهُ رَبِحَ»', src:'امام کاظم (ع) — هر کس خود را محاسبه کند سود می‌برد.' }
+];
+const THEME_COLORS = ['#0f7c80','#0e7490','#6d3fb3','#9d2b5b','#1f6f43','#a35f00','#334155','#b42318'];
+
+/* ============ DATABASE ============ */
+function defaultDB(){
+  return normalizeAdmins({
+    version: 8,
+    currentUserId: null,
+    activePanel: 'member',
+    settings: { groupName: 'مسیر بندگی', competitiveMode: true, allowPublicChat: true },
+    requests: [],
+    users: [],
+    ethics: [...DEFAULT_ETHICS],
+    customActivities: [],
+    verses: JSON.parse(JSON.stringify(DEFAULT_VERSES)),
+    hadiths: JSON.parse(JSON.stringify(DEFAULT_HADITHS)),
+    monthPrograms: JSON.parse(JSON.stringify(DEFAULT_MONTH_PROGRAMS)),
+    dailyMessage: '',
+    challenge: '',
+    theme: { primary: '#0f7c80', dark: false },
+    messages: [],
+    feedback: []
+  });
+}
+
+function loadDB(){
+  try {
+    const raw = Storage.get(STORAGE_KEY);
+    if (!raw) return defaultDB();
+    const data = JSON.parse(raw);
+    if (!data) return defaultDB();
+    if (!Array.isArray(data.users)) data.users = [];
+    if (!Array.isArray(data.ethics) || !data.ethics.length) data.ethics = [...DEFAULT_ETHICS];
+    if (!Array.isArray(data.customActivities)) data.customActivities = [];
+    if (!Array.isArray(data.messages)) data.messages = [];
+    if (!Array.isArray(data.feedback)) data.feedback = [];
+    if (!Array.isArray(data.requests)) data.requests = [];
+    if (data.theme && data.theme.primary === '#0d'+'7a5f') data.theme.primary = '#0f7c80';
+    if (!Array.isArray(data.verses) || !data.verses.length) data.verses = JSON.parse(JSON.stringify(DEFAULT_VERSES));
+    if (!Array.isArray(data.hadiths) || !data.hadiths.length) data.hadiths = JSON.parse(JSON.stringify(DEFAULT_HADITHS));
+    if (!data.monthPrograms || typeof data.monthPrograms !== 'object') data.monthPrograms = JSON.parse(JSON.stringify(DEFAULT_MONTH_PROGRAMS));
+    if (typeof data.dailyMessage !== 'string') data.dailyMessage = '';
+    if (!data.theme) data.theme = { primary:'#0f7c80', dark:false };
+    if (!data.settings) data.settings = {};
+    if (typeof data.settings.competitiveMode !== 'boolean') data.settings.competitiveMode = true;
+    if (typeof data.settings.allowPublicChat !== 'boolean') data.settings.allowPublicChat = true;
+    if (!data.settings.groupName) data.settings.groupName = 'مسیر بندگی';
+    delete data.settings.adminCode; delete data.settings.adminHash;
+    if (!data.activePanel) data.activePanel = 'member';
+    data.users.forEach(u => { if (!u.records || typeof u.records !== 'object') u.records = {}; if (!u.role) u.role = 'member'; if (!u.joinDate) u.joinDate = Date.now(); });
+    normalizeAdmins(data);
+    if (data.currentUserId && !data.users.some(u => u.id === data.currentUserId)) data.currentUserId = null;
+    return data;
+  } catch(e){ return defaultDB(); }
+}
+
+/* مدیران اولیه همیشه هستند؛ مدیران افزوده‌شده هم حفظ می‌شوند */
+function normalizeAdmins(data){
+  if (!Array.isArray(data.users)) data.users = [];
+  if (!data.settings || typeof data.settings !== 'object') data.settings = {};
+  const used = new Set();
+  ADMINS.forEach((a, i) => {
+    let u = data.users.find(x => x.adminKey === a.key && !used.has(x));
+    if (!u && i === 0) u = data.users.find(x => x.role === 'superadmin' && !used.has(x));
+    if (!u){ u = { id: 'admin' + (i + 1), birth: null, joinDate: Date.now(), records: {}, lastRead: Date.now() }; data.users.push(u); }
+    u.role = 'admin'; u.adminKey = a.key; u.first = a.first; u.last = a.last; u.name = a.name;
+    if (typeof u.pwHash !== 'string' || !u.pwHash) u.pwHash = hashCode(INITIAL_ADMIN_PASS);
+    if (!u.records || typeof u.records !== 'object') u.records = {};
+    used.add(u);
+  });
+  data.users.forEach(u => { if (u.extraAdmin && u.adminKey && u.pwHash && !used.has(u)){ u.role = 'admin'; used.add(u); } });
+  data.users.forEach(u => { if (!used.has(u)){ if (u.role === 'admin' || u.role === 'superadmin') u.role = 'member'; delete u.adminKey; delete u.pwHash; } });
+  const rank = u => u.adminKey === 'a1' ? 0 : u.adminKey === 'a2' ? 1 : u.adminKey === 'a3' ? 2 : u.role === 'admin' ? 3 : 4;
+  data.users.sort((x, y) => rank(x) - rank(y));
+  return data;
+}
+
+// اتصال ابری Supabase؛ کلید Publishable برای استفاده در مرورگر طراحی شده است.
+const MB_SUPABASE_URL = 'https://qmmjkttjqxyexyadzgvtw.supabase.co';
+const MB_SUPABASE_KEY = 'sb_publishable_XPHdFsr0KSqKZhoJVqrrBQ_3yHzJ34V';
+let mbSupabase = null, mbCloudReady = false, mbCloudBusy = false, mbSaveTimer = null;
+try { if (window.supabase?.createClient) mbSupabase = window.supabase.createClient(MB_SUPABASE_URL, MB_SUPABASE_KEY); } catch(e) { console.warn('Supabase init:', e); }
+const mbFromUser = u => ({ id:String(u.id), first:u.first||'', last:u.last||'', name:u.name||'', phone:u.phone||null, birth:u.birth??null, role:u.role||'member', pw_hash:u.pwHash||null, admin_key:u.adminKey||null, join_date:Number(u.joinDate)||Date.now(), records:u.records||{}, last_read:Number(u.lastRead)||0, unlocked:u.unlocked||{} });
+const mbToUser = u => ({ id:u.id, first:u.first||'', last:u.last||'', name:u.name||`${u.first||''} ${u.last||''}`.trim(), phone:u.phone||'', birth:u.birth??null, role:u.role||'member', pwHash:u.pw_hash||'', adminKey:u.admin_key||'', joinDate:Number(u.join_date)||Date.now(), records:u.records||{}, lastRead:Number(u.last_read)||0, unlocked:u.unlocked||{} });
+const mbToRequest = r => ({ id:String(r.id), first:r.first||'', last:r.last||'', phone:r.phone||'', birth:r.birth??null, pw_hash:r.pwHash||r.pw_hash||null, time:Number(r.time)||Date.now(), status:r.status||'pending' });
+const mbFromRequest = r => ({ id:r.id, first:r.first||'', last:r.last||'', phone:r.phone||'', birth:r.birth??null, pwHash:r.pw_hash||'', time:Number(r.time)||Date.now(), status:r.status||'pending' });
+const mbToMessage = m => ({ id:String(m.id), user_id:String(m.userId||'system'), user_name:m.userName||'سیستم', text:String(m.text||''), time:Number(m.time)||Date.now(), type:m.type||'text' });
+const mbFromMessage = m => ({ id:m.id, userId:m.user_id||'system', userName:m.user_name||'سیستم', text:m.text||'', time:Number(m.time)||Date.now(), type:m.type||'text' });
+const mbToFeedback = f => ({ id:String(f.id), user_id:String(f.userId||''), user_name:f.userName||'', text:String(f.text||''), time:Number(f.time)||Date.now(), read:!!f.read, reply:f.reply||'', reply_time:f.replyTime||null, reply_by:f.replyBy||'' });
+const mbFromFeedback = f => ({ id:f.id, userId:f.user_id||'', userName:f.user_name||'', text:f.text||'', time:Number(f.time)||Date.now(), read:!!f.read, reply:f.reply||'', replyTime:f.reply_time||null, replyBy:f.reply_by||'' });
+const mbToReset = r => ({ id:String(r.id), user_id:String(r.userId||''), hash:r.hash||'', time:Number(r.time)||Date.now(), status:r.status||'pending' });
+const mbFromReset = r => ({ id:r.id, userId:r.user_id||'', hash:r.hash||'', time:Number(r.time)||Date.now(), status:r.status||'pending' });
+async function mbReadTable(table){ const {data,error}=await mbSupabase.from(table).select('*'); if(error) throw error; return data||[]; }
+async function mbUpsertTable(table, rows, ids){
+  if(rows.length){ const {error}=await mbSupabase.from(table).upsert(rows,{onConflict:'id'}); if(error) throw error; }
+  if(ids.length){ const {data,error}=await mbSupabase.from(table).select('id'); if(error) throw error; const stale=(data||[]).map(x=>x.id).filter(id=>!ids.includes(id)); if(stale.length){ const {error:e}=await mbSupabase.from(table).delete().in('id',stale); if(e) throw e; } }
+}
+function mbCloudSnapshot(d){ const state={...d, currentUserId:null}; delete state.users; delete state.requests; delete state.messages; delete state.feedback; delete state.resets; return state; }
+async function mbPushCloud(d){
+  if(!mbSupabase) throw new Error('Supabase client unavailable');
+  const users=(d.users||[]).map(mbFromUser), requests=(d.requests||[]).map(mbToRequest), messages=(d.messages||[]).map(mbToMessage), feedback=(d.feedback||[]).map(mbToFeedback), resets=(d.resets||[]).map(mbToReset);
+  await mbUpsertTable('mb_users',users,users.map(x=>x.id));
+  await mbUpsertTable('mb_requests',requests,requests.map(x=>x.id));
+  await mbUpsertTable('mb_messages',messages,messages.map(x=>x.id));
+  await mbUpsertTable('mb_feedback',feedback,feedback.map(x=>x.id));
+  await mbUpsertTable('mb_resets',resets,resets.map(x=>x.id));
+  const settings = { groupName:d.settings?.groupName||'مسیر بندگی', competitiveMode:d.settings?.competitiveMode!==false, allowPublicChat:d.settings?.allowPublicChat!==false, challenge:d.challenge||'', dailyMessage:d.dailyMessage||'' };
+  const extra = mbCloudSnapshot(d);
+  for(const [key,value] of Object.entries(settings)) { const {error}=await mbSupabase.from('mb_settings').upsert({key,value},{onConflict:'key'}); if(error) throw error; }
+  const {error}=await mbSupabase.from('mb_settings').upsert({key:'__app_state__',value:extra},{onConflict:'key'}); if(error) throw error;
+}
+async function mbPullCloud(){
+  if(!mbSupabase) throw new Error('Supabase client unavailable');
+  const [users,requests,messages,feedback,resets,settingsRows]=await Promise.all(['mb_users','mb_requests','mb_messages','mb_feedback','mb_resets','mb_settings'].map(mbReadTable));
+  const stateRow=settingsRows.find(x=>x.key==='__app_state__');
+  let d=stateRow?.value && typeof stateRow.value==='object' ? stateRow.value : defaultDB();
+  d={...defaultDB(),...d};
+  // جداول تخصصی منبع اصلی داده‌های کاربران، درخواست‌ها و پیام‌ها هستند.
+  if(users.length) d.users=users.map(mbToUser);
+  else if(!stateRow) d.users=defaultDB().users;
+  if(requests.length || !stateRow) d.requests=requests.map(mbFromRequest);
+  if(messages.length || !stateRow) d.messages=messages.map(mbFromMessage);
+  if(feedback.length || !stateRow) d.feedback=feedback.map(mbFromFeedback);
+  if(resets.length || !stateRow) d.resets=resets.map(mbFromReset);
+  const sv=Object.fromEntries(settingsRows.filter(x=>x.key!=='__app_state__').map(x=>[x.key,x.value]));
+  d.settings={...(d.settings||{}),groupName:sv.groupName??d.settings?.groupName??'مسیر بندگی',competitiveMode:sv.competitiveMode??d.settings?.competitiveMode??true,allowPublicChat:sv.allowPublicChat??d.settings?.allowPublicChat??true};
+  if(sv.challenge!==undefined) d.challenge=sv.challenge;
+  if(sv.dailyMessage!==undefined) d.dailyMessage=sv.dailyMessage;
+  d=normalizeAdmins(d);
+  if(d.currentUserId && !d.users.some(u=>u.id===d.currentUserId)) d.currentUserId=null;
+  return d;
+}
+async function mbInitCloud(){
+  if(!mbSupabase) return;
+  try {
+    const remote=await mbPullCloud();
+    const remoteHasData=remote.users.length || remote.requests.length || remote.messages.length || remote.feedback.length || remote.resets.length;
+    if(remoteHasData){ DB=remote; const savedSession=loadSession(); if(savedSession && DB.users.some(u=>u.id===savedSession.userId)){ DB.currentUserId=savedSession.userId; if(savedSession.panel==='admin'||savedSession.panel==='member') DB.activePanel=savedSession.panel; } Storage.set(STORAGE_KEY,DB); }
+    else { await mbPushCloud(DB); }
+    mbCloudReady=true;
+    initStorageBanner();
+    if(DB.currentUserId && DB.users.some(u=>u.id===DB.currentUserId)){ $('#loginScreen').classList.add('hidden'); $('#appShell').classList.remove('hidden'); renderAll(); }
+    else { goLogin(); renderPending(); }
+    setSaveStatus('ok');
+  } catch(e){ console.warn('Supabase unavailable; local fallback active:',e); mbCloudReady=false; initStorageBanner(); setSaveStatus('warning'); }
+}
+function mbScheduleCloudSave(){ if(!mbSupabase || !mbCloudReady) return; clearTimeout(mbSaveTimer); mbSaveTimer=setTimeout(async()=>{ if(mbCloudBusy) return mbScheduleCloudSave(); mbCloudBusy=true; try{ await mbPushCloud(DB); setSaveStatus('ok'); }catch(e){ console.warn('Cloud save failed; local fallback active:',e); mbCloudReady=false; setSaveStatus('warning'); toast('اتصال ابری برقرار نیست؛ اطلاعات به‌صورت محلی نگهداری می‌شود',''); }finally{mbCloudBusy=false;} },350); }
+
+let DB = loadDB();
+
+/* ============ SESSION PERSISTENCE ============ */
+function saveSession(){
+  if (!DB.currentUserId){ Storage.set(SESSION_KEY, ''); return; }
+  Storage.set(SESSION_KEY, { userId: DB.currentUserId, panel: DB.activePanel, savedAt: Date.now() });
+}
+function loadSession(){
+  try { const raw = Storage.get(SESSION_KEY); if (!raw) return null; const s = JSON.parse(raw); return s && s.userId ? s : null; } catch(e){ return null; }
+}
+function clearSession(){ Storage.set(SESSION_KEY, ''); }
+
+(function recoverFromSession(){
+  const s = loadSession();
+  if (!s) return;
+  if (!DB.users.some(u => u.id === s.userId)){ clearSession(); return; }
+  if (!DB.currentUserId){
+    DB.currentUserId = s.userId;
+    if (s.panel === 'admin' || s.panel === 'member') DB.activePanel = s.panel;
+    try { Storage.set(STORAGE_KEY, DB); } catch(e){}
+  }
+})();
+
+/* ============ SAVE ============ */
+function setSaveStatus(status){ const el = $('#saveIndicator'); if (!el) return; el.className = 'save-indicator'; if (status === 'warning') el.classList.add('warning'); else if (status === 'danger') el.classList.add('danger'); }
+function saveDB(){
+  const ok = Storage.set(STORAGE_KEY, DB);
+  if (ok) setSaveStatus(mbCloudReady ? 'ok' : Storage.mode === 'local' ? 'ok' : Storage.mode === 'session' ? 'warning' : 'danger');
+  else { setSaveStatus('danger'); toast('خطا در ذخیره‌سازی', ''); }
+  saveSession();
+  mbScheduleCloudSave();
+}
+
+function initStorageBanner(){
+  const banner = document.getElementById('storageBanner'); if (!banner) return;
+  if (mbCloudReady){ banner.classList.add('hidden'); return; }
+  if (Storage.mode === 'local'){ banner.classList.add('hidden'); return; }
+  banner.classList.remove('hidden');
+  if (Storage.mode === 'session'){ banner.className = 'storage-banner warning'; banner.innerHTML = `<span>ذخیره‌سازی موقت — با بستن مرورگر پاک می‌شود</span><button class="btn btn-sm" onclick="exportBackup()">پشتیبان</button>`; }
+  else { banner.className = 'storage-banner danger'; banner.innerHTML = `<span>ذخیره‌سازی غیرفعال! همین حالا پشتیبان بگیرید</span><button class="btn btn-sm" onclick="exportBackup()">پشتیبان</button>`; }
+}
+
+window.diagnoseStorage = function(){ console.group('Storage'); console.log('mode:', Storage.mode, 'users:', DB.users.length, 'feedback:', DB.feedback.length); console.log('session:', loadSession()); console.groupEnd(); return { mode: Storage.mode, users: DB.users.length }; };
+window.addEventListener('storage', e => { if (e.key === STORAGE_KEY && e.newValue){ try { const n = JSON.parse(e.newValue); if (n && Array.isArray(n.users)){ DB = loadDB(); const ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName); if (isLoggedIn()){ if (!typing) renderAll(); else renderTabs(); } else { if (!typing) goLogin(); renderPending(); } } } catch(err){} } });
+
+/* ============ ACCESS ============ */
+const currentUser = () => DB.users.find(u => u.id === DB.currentUserId) || null;
+const isLoggedIn = () => !!currentUser();
+const isAdmin = (u = currentUser()) => !!u && u.role === 'admin';
+function isStrongPassword(p){ if (!p || p.length < 6) return false; if (!/[a-zA-Z]/.test(p)) return false; if (!/[0-9]/.test(p)) return false; return true; }
+function canDeleteUser(t){ const me = currentUser(); if (!me || !t || me.id === t.id) return false; return isAdmin(me) && t.role === 'member'; }
+function canRenameUser(t){ const me = currentUser(); if (!me || !t || t.role === 'admin') return false; return isAdmin(me) || me.id === t.id; }
+function ensureRecord(u, k){ if (!u.records[k]) u.records[k] = {}; const r = u.records[k]; if (!r.prayers || typeof r.prayers !== 'object') r.prayers = {}; if (!Array.isArray(r.ethics)) r.ethics = []; if (!r.extras || typeof r.extras !== 'object') r.extras = {}; if (typeof r.quran !== 'number') r.quran = 0; if (typeof r.note !== 'string') r.note = ''; return r; }
+
+/* ============ SCORING ============ */
+function getExtraPointsMap(){ const m = {}; MUSTAHAB.forEach(x => m[x.id] = x.points); Object.values(DB.monthPrograms).forEach(p => (p.items || []).forEach(x => m[x.id] = x.points)); DB.customActivities.forEach(x => m[x.id] = x.points); return m; }
+function recordScore(r){ if (!r) return 0; let s = 0; for (const k in (r.prayers || {})) s += Number(r.prayers[k]) || 0; s += (r.ethics || []).length * 5; const em = getExtraPointsMap(); for (const id in (r.extras || {})){ const v = r.extras[id]; if (v) s += (typeof v === 'number' ? v : (em[id] || 0)); } s += Number(r.quran) || 0; return s; }
+const scoreOn = (u, k) => recordScore(u.records[k]);
+const totalOf = u => Object.values(u.records).reduce((s, r) => s + recordScore(r), 0);
+function scoreRange(u, d){ let s = 0; for (let i = 0; i < d; i++){ const x = new Date(); x.setDate(x.getDate() - i); s += scoreOn(u, dayKey(x)); } return s; }
+const activeDaysOf = u => Object.keys(u.records).filter(k => recordScore(u.records[k]) > 0).length;
+function streakOf(u){ let s = 0; for (let i = 0; i < 365; i++){ const d = new Date(); d.setDate(d.getDate() - i); if (scoreOn(u, dayKey(d)) > 0) s++; else if (i > 0) break; } return s; }
+function rankBadge(p){ if (p < 50) return 'شروع مسیر'; if (p < 150) return 'همراه مسیر'; if (p < 300) return 'تلاشگر'; if (p < 500) return 'کوشنده'; if (p < 800) return 'استمرار'; return 'پیشرفت پایدار'; }
+
+/* ============ AUTH: درخواست عضویت و تأیید مدیر ============ */
+function hashCode(str){ let h1 = 0xdeadbeef, h2 = 0x41c6ce57; str = 'masir:' + str; for (let i = 0, ch; i < str.length; i++){ ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+const PENDING_KEY = 'masir-pending-v8';
+const setPendingId = id => Storage.set(PENDING_KEY, id || '');
+const getPendingId = () => { try { return JSON.parse(Storage.get(PENDING_KEY) || '""') || ''; } catch(e){ return ''; } };
+const normPhone = v => String(v || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g, '').replace(/^(\+98|0098|98)/, '0');
+const validPhone = p => /^09\d{9}$/.test(p);
+function fillBirth(p){ const y = (jalali() || { y: 1405 }).y; $('#' + p + 'D').innerHTML = '<option value="">روز</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${fa(i + 1)}</option>`).join(''); $('#' + p + 'M').innerHTML = '<option value="">ماه</option>' + JALALI_MONTHS.map((n, i) => `<option value="${i + 1}">${n}</option>`).join(''); $('#' + p + 'Y').innerHTML = '<option value="">سال</option>' + Array.from({ length: 91 }, (_, i) => `<option value="${y - 7 - i}">${fa(y - 7 - i)}</option>`).join(''); }
+const readBirth = p => ({ d: +$('#' + p + 'D').value, m: +$('#' + p + 'M').value, y: +$('#' + p + 'Y').value });
+const birthOk = b => !!(b && b.d && b.m && b.y && !(b.m > 6 && b.d > 30));
+const sameBirth = (a, b) => !!(a && b && a.d === b.d && a.m === b.m && a.y === b.y);
+function ageOf(b){ const t = jalali(); if (!t) return 0; let a = t.y - b.y; if (t.m < b.m || (t.m === b.m && t.d < b.d)) a--; return a; }
+const pendingReqCount = () => (DB.requests || []).filter(r => r.status === 'pending').length + (DB.resets || []).filter(r => r.status === 'pending').length;
+const CHECK_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const CROSS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+function showLoginForm(w){ if (arguments[0] === 'admin') fillAdminSelect();
+  const views = { req:'reqView', login:'loginView', pending:'pendingView', admin:'adminView' };
+  if (!views[w]) w = getPendingId() ? 'pending' : 'req';
+  Object.values(views).forEach(id => $('#' + id).classList.add('hidden'));
+  $('#' + views[w]).classList.remove('hidden');
+  $('#seg').classList.toggle('hidden', !(w === 'req' || w === 'login'));
+  $('#segReq').classList.toggle('on', w === 'req'); $('#segIn').classList.toggle('on', w === 'login');
+  const inAdmin = (w === 'admin'), l = $('#adminLink');
+  l.textContent = inAdmin ? 'بازگشت به ورود اعضا' : 'ورود مدیران'; l.onclick = inAdmin ? () => showLoginForm('login') : openAdminGate;
+  if (w === 'pending') renderPending();
+  const f = { req:'rqFirst', login:'lgPhone', admin:'adCode' }[w]; if (f) setTimeout(() => { const el = $('#' + f); if (el) el.focus(); }, 60);
+}
+function openAdminGate(){ showLoginForm('admin'); }
+
+function submitRequest(){
+  const first = $('#rqFirst').value.trim(), last = $('#rqLast').value.trim(), phone = normPhone($('#rqPhone').value), b = readBirth('rqB');
+  if (first.length < 2) return toast('نام را وارد کنید', '');
+  if (last.length < 2) return toast('نام خانوادگی را وارد کنید', '');
+  if (!validPhone(phone)) return toast('شمارهٔ موبایل معتبر نیست؛ مثل ۰۹۱۲۳۴۵۶۷۸۹', '');
+  if (!birthOk(b)) return toast('تاریخ تولد را کامل و درست انتخاب کنید', '');
+  DB = loadDB();
+  if (DB.users.some(u => u.phone === phone)){ toast('این شماره قبلاً عضو شده است؛ از بخش «ورود» وارد شوید', ''); showLoginForm('login'); return; }
+  let r = DB.requests.find(x => x.phone === phone);
+  if (!r || r.status !== 'pending'){
+    DB.requests = DB.requests.filter(x => x.phone !== phone);
+    r = { id: uid(), first, last, phone, birth: b, time: Date.now(), status: 'pending' }; DB.requests.push(r); saveDB();
+  }
+  setPendingId(r.id); showLoginForm('pending');
+}
+function renderPending(){
+  const box = $('#pendingBox'); if (!box) return;
+  const id = getPendingId(), r = DB.requests.find(x => x.id === id), u = DB.users.find(x => x.reqId === id);
+  if (u){ box.innerHTML = `<div class="state"><div class="state-mark ok">${CHECK_SVG}</div><h1>درخواست شما تأیید شد</h1><p class="lead">${esc(u.name)} عزیز، به مسیر بندگی خوش آمدید.</p><button class="cta" onclick="enterApproved('${u.id}')">ورود به برنامه</button></div>`; return; }
+  if (!r){ setPendingId(''); showLoginForm('req'); return; }
+  const facts = `<div class="facts"><div><span class="muted">نام</span><b>${esc(r.first)} ${esc(r.last)}</b></div><div><span class="muted">موبایل</span><b dir="ltr">${fa(esc(r.phone))}</b></div><div><span class="muted">ثبت درخواست</span><b>${formatDateTime(r.time)}</b></div></div>`;
+  if (r.status === 'rejected'){ box.innerHTML = `<div class="state"><div class="state-mark no">${CROSS_SVG}</div><h1>درخواست شما تأیید نشد</h1><p class="lead">اطلاعات را بررسی کنید و در صورت نیاز دوباره درخواست بدهید.</p>${facts}<button class="cta" onclick="cancelPending()">ثبت درخواست جدید</button></div>`; return; }
+  box.innerHTML = `<div class="state"><div class="state-mark"><div class="ring"></div></div><h1>درخواست شما ثبت شد</h1><p class="lead">منتظر تأیید مدیر باشید. به‌محض تأیید، دکمهٔ ورود همین‌جا فعال می‌شود.</p>${facts}<button class="cta" onclick="refreshPending()">بررسی دوبارهٔ وضعیت</button><button class="linkbtn" onclick="cancelPending()">لغو درخواست</button></div>`;
+}
+function refreshPending(){ DB = loadDB(); renderPending(); }
+function cancelPending(){ DB = loadDB(); const id = getPendingId(); DB.requests = DB.requests.filter(x => x.id !== id); saveDB(); setPendingId(''); showLoginForm('req'); }
+function enterApproved(userId){ DB = loadDB(); const u = DB.users.find(x => x.id === userId); if (u) doLogin(u); }
+
+function loginMember(){
+  DB = loadDB();
+  const phone = normPhone($('#lgPhone').value), b = readBirth('lgB');
+  if (!validPhone(phone)) return toast('شمارهٔ موبایل معتبر نیست', '');
+  if (!birthOk(b)) return toast('تاریخ تولد را انتخاب کنید', '');
+  const u = DB.users.find(x => x.phone === phone);
+  if (u){
+    if (!sameBirth(u.birth, b)) return toast('شماره یا تاریخ تولد درست نیست', '');
+    if (isAdmin(u)) return toast('این حساب مدیر است؛ از «ورود مدیران» وارد شوید', '');
+    return doLogin(u);
+  }
+  const r = DB.requests.find(x => x.phone === phone);
+  if (r){ if (!sameBirth(r.birth, b)) return toast('شماره یا تاریخ تولد درست نیست', ''); setPendingId(r.id); showLoginForm('pending'); return; }
+  toast('برای این شماره درخواستی ثبت نشده است؛ ابتدا درخواست عضویت بدهید', ''); showLoginForm('req');
+}
+
+/* ورود مدیران: انتخاب مدیر + رمز مخصوص همان مدیر */
+let _fails = 0, _lock = 0;
+function loginAdmin(){
+  DB = loadDB();
+  if (Date.now() < _lock) return toast('چند لحظه صبر کنید و دوباره تلاش کنید', '');
+  const key = $('#adIdent').value, code = ($('#adCode').value || '').trim();
+  if (!code) return toast('رمز را وارد کنید', '');
+  const u = DB.users.find(x => x.role === 'admin' && x.adminKey === key);
+  if (!u || !u.pwHash || hashCode(code) !== u.pwHash){ if (++_fails >= 5){ _lock = Date.now() + 30000; _fails = 0; } return toast('رمز درست نیست', ''); }
+  _fails = 0; doLogin(u);
+}
+
+/* درخواست‌ها (سمت مدیر) */
+function approveRequest(id){
+  const me = currentUser(), r = DB.requests.find(x => x.id === id); if (!me || !isAdmin(me) || !r) return;
+  if (!DB.users.some(u => u.phone === r.phone)){
+    let n = 1; while (DB.users.some(u => u.id === 'u' + n)) n++;
+    const name = r.first + ' ' + r.last;
+    DB.users.push({ id: 'u' + n, first: r.first, last: r.last, name, phone: r.phone, birth: r.birth, role: 'member', reqId: r.id, approvedBy: me.name, joinDate: Date.now(), records: {}, lastRead: Date.now() });
+    addMessage('system', `عضو جدید «${name}» به گروه پیوست`, 'system');
+  }
+  DB.requests = DB.requests.filter(x => x.id !== id); saveDB(); renderAll(); toast('عضویت تأیید شد', '');
+}
+function rejectRequest(id){ const me = currentUser(), r = DB.requests.find(x => x.id === id); if (!me || !isAdmin(me) || !r) return; r.status = 'rejected'; r.decidedBy = me.name; saveDB(); renderAll(); toast('درخواست رد شد', ''); }
+function deleteRequest(id){ if (!isAdmin()) return; DB.requests = DB.requests.filter(x => x.id !== id); saveDB(); renderAll(); }
+function reqRow(r){
+  const b = r.birth || { d: 1, m: 1, y: 1380 };
+  return `<div class="req"><div class="req-main"><div class="req-name">${esc(r.first)} ${esc(r.last)}</div><div class="req-meta"><span dir="ltr">${fa(esc(r.phone))}</span><span>متولد ${fa(b.d)} ${JALALI_MONTHS[b.m - 1]} ${fa(b.y)} (${fa(ageOf(b))} ساله)</span><span>${formatDateTime(r.time)}</span></div></div><div class="req-act">${r.status === 'pending' ? `<button class="btn btn-sm" onclick="approveRequest('${r.id}')">تأیید</button><button class="btn btn-sm btn-ghost" onclick="rejectRequest('${r.id}')">رد</button>` : `<span class="pill pill-no">ردشده</span><button class="btn btn-sm" onclick="approveRequest('${r.id}')">تأیید</button>`}<button class="btn btn-sm btn-secondary" onclick="deleteRequest('${r.id}')">حذف</button></div></div>`;
+}
+function renderAdminRequests(){
+  const list = [...DB.requests].sort((a, b) => b.time - a.time), p = list.filter(r => r.status === 'pending'), j = list.filter(r => r.status === 'rejected');
+  $('#a-requests').innerHTML = `<div class="card"><div class="card-header"><div class="card-title">درخواست‌های عضویت</div><span class="pill ${p.length ? 'pill-reply' : 'pill-ok'}">${p.length ? fa(p.length) + ' در انتظار' : 'درخواست جدیدی نیست'}</span></div><p class="card-sub">هر کس فقط بعد از تأیید شما می‌تواند وارد برنامه شود.</p>${p.length ? p.map(reqRow).join('') : '<div class="empty"><p>درخواستی در انتظار تأیید نیست.</p></div>'}</div>${j.length ? `<div class="card"><div class="card-header"><div class="card-title">درخواست‌های ردشده</div></div>${j.map(reqRow).join('')}</div>` : ''}`;
+}
+
+function doLogin(user){
+  DB.currentUserId = user.id; setPendingId('');
+  DB.activePanel = isAdmin(user) ? 'admin' : 'member';
+  user.lastRead = Date.now();
+  saveDB(); saveSession();
+  ['memberNameInput','adminCodeInput','adminNameInput'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  showLoginForm('entry');
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  renderAll();
+  toast(`خوش آمدی ${user.name}`, '');
+}
+function goLogin(){
+  $('#loginScreen').classList.remove('hidden'); $('#appShell').classList.add('hidden');
+  document.body.dataset.view = 'login'; document.body.classList.remove('view-admin');
+  $$('#loginScreen input').forEach(i => { i.value = ''; }); $$('#loginScreen select').forEach(x => { x.selectedIndex = 0; });
+  showLoginForm(getPendingId() ? 'pending' : 'req');
+}
+function logout(){ DB.currentUserId = null; saveDB(); clearSession(); goLogin(); }
+
+/* ============ CHAT ============ */
+function addMessage(userId, text, type = 'text'){ const u = DB.users.find(x => x.id === userId); DB.messages.push({ id: uid(), userId, userName: u ? u.name : 'سیستم', text: String(text).trim(), time: Date.now(), type }); if (DB.messages.length > 300) DB.messages = DB.messages.slice(-300); saveDB(); }
+function deleteMessage(id){ const _m = DB.messages.find(m => m.id === id), _me = currentUser(); if (!_m || !_me || !(isAdmin(_me) || _m.userId === _me.id)) return; DB.messages = DB.messages.filter(m => m.id !== id); saveDB(); if (DB.activePanel === 'admin') renderAdminChat(); else renderMemberGroup(); toast('پیام حذف شد', ''); }
+function unreadCount(u = currentUser()){ if (!u) return 0; const l = u.lastRead || 0; return DB.messages.filter(m => m.userId !== u.id && m.userId !== 'system' && m.time > l).length; }
+
+/* ============ FEEDBACK TO WORKING GROUP ============ */
+function addFeedback(userId, text){
+  const u = DB.users.find(x => x.id === userId);
+  DB.feedback.push({
+    id: uid(),
+    userId,
+    userName: u ? u.name : 'ناشناس',
+    text: String(text).trim(),
+    time: Date.now(),
+    read: false,
+    reply: '',
+    replyTime: null,
+    replyBy: ''
+  });
+  saveDB();
+}
+function replyToFeedback(id, replyText){
+  const me = currentUser();
+  const f = DB.feedback.find(x => x.id === id);
+  if (!f || !me || !isAdmin(me)) return;
+  f.reply = String(replyText).trim();
+  f.replyTime = Date.now();
+  f.replyBy = me.name;
+  f.read = true;
+  saveDB();
+}
+function deleteFeedback(id){ DB.feedback = DB.feedback.filter(x => x.id !== id); saveDB(); }
+function unreadFeedbackCount(){ return DB.feedback.filter(f => !f.read).length; }
+function myFeedbackCount(){ const me = currentUser(); if (!me) return 0; return DB.feedback.filter(f => f.userId === me.id).length; }
+
+/* ============ TOPBAR / TABS ============ */
+function renderTopbar(){
+  const u = currentUser(); if (!u) return;
+  $('#currentAvatar').textContent = u.name.charAt(0);
+  $('#currentName').textContent = u.name;
+  $('#brandName').textContent = DB.settings.groupName || 'مسیر بندگی';
+  $('#brandSubtitle').textContent = DB.activePanel === 'admin' ? 'پنل مدیریت' : 'پنل اعضا';
+  const btn = $('#switchPanelBtn');
+  if (isAdmin(u)){
+    btn.classList.remove('hidden');
+    if (DB.activePanel === 'member'){ btn.className = 'switch-panel-btn admin-btn'; btn.innerHTML = 'پنل مدیریت'; btn.onclick = () => switchPanel('admin'); }
+    else { btn.className = 'switch-panel-btn'; btn.innerHTML = 'پنل اعضا'; btn.onclick = () => switchPanel('member'); }
+  } else btn.classList.add('hidden');
+}
+function switchPanel(p){ if (p === 'admin' && !isAdmin()){ toast('دسترسی ندارید', ''); return; } DB.activePanel = p; saveDB(); renderAll(); }
+
+let memberPage = 'home';
+let adminPage = 'dashboard';
+let adminContentTab = 'challenge';
+let adminMonthSelected = 7;
+
+const MEMBER_TABS = [
+  { id:'home', label:'خانه', emoji:'' },
+  { id:'today', label:'امروز', emoji:'' },
+  { id:'group', label:'گروه', emoji:'' },
+  { id:'feedback', label:'پیام به کارگروه', emoji:'' },
+  { id:'reports', label:'گزارش', emoji:'' }
+];
+const ADMIN_TABS = [
+  { id:'dashboard', label:'داشبورد', emoji:'' },
+  { id:'quick', label:'افزودن', emoji:'' },
+  { id:'requests', label:'درخواست‌ها', emoji:'' },
+  { id:'members', label:'اعضا', emoji:'' },
+  { id:'content', label:'محتوا', emoji:'' },
+  { id:'reports', label:'گزارش‌ها', emoji:'' },
+  { id:'chat', label:'گفتگو', emoji:'' },
+  { id:'feedback', label:'پیام‌های کارگروه', emoji:'' },
+  { id:'settings', label:'تنظیمات', emoji:'' },
+  { id:'backup', label:'پشتیبان', emoji:'' }
+];
+
+const _i = p => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON = {
+  home:_i('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>'),
+  prayer:_i('<path d="M5 20v-8a7 7 0 0114 0v8"/><path d="M3 20h18M12 3v2"/><path d="M9 20v-4a3 3 0 016 0v4"/>'),
+  worship:_i('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>'),
+  ethics:_i('<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-4 5-7 9-9"/>'),
+  group:_i('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4 2 4 5"/>'),
+  feedback:_i('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+  reports:_i('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  dashboard:_i('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+  requests:_i('<circle cx="10" cy="8" r="3.2"/><path d="M3 20c0-3.5 3-6 7-6"/><path d="M18 11v6M15 14h6"/>'),
+  content:_i('<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/>'),
+  chat:_i('<path d="M4 5h16v11H9l-5 4z"/>'),
+  settings:_i('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+  backup:_i('<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>')
+};
+ICON.members = ICON.group;
+const prayerSum = r => Object.values(r.prayers || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+function renderTabs(){
+  const memberUnread = unreadCount();
+  const adminUnreadFb = unreadFeedbackCount();
+  const myFbCount = myFeedbackCount();
+
+  $('#memberTabs').innerHTML = MEMBER_TABS.map(t => {
+    let badge = '';
+    if (t.id === 'group' && memberUnread > 0) badge = `<span class="badge">${fa(memberUnread)}</span>`;
+    else if (t.id === 'feedback' && myFbCount > 0) badge = `<span class="badge" style="background:var(--primary)">${fa(myFbCount)}</span>`;
+    return `<button class="tab ${memberPage === t.id ? 'active' : ''}" data-tab="${t.id}"><span class="ico">${ICON[t.id] || ''}</span><span>${t.label}</span>${badge}</button>`;
+  }).join('');
+
+  $('#adminTabs').innerHTML = ADMIN_TABS.map(t => {
+    let badge = '';
+    if (t.id === 'requests' && pendingReqCount()) badge = `<span class="badge">${fa(pendingReqCount())}</span>`; else if (t.id === 'feedback' && adminUnreadFb > 0) badge = `<span class="badge">${fa(adminUnreadFb)}</span>`;
+    return `<button class="tab ${adminPage === t.id ? 'active' : ''}" data-tab="${t.id}"><span class="ico">${ICON[t.id] || ''}</span><span>${t.label}</span>${badge}</button>`;
+  }).join('');
+}
+
+$('#memberTabs').addEventListener('click', e => { const btn = e.target.closest('.tab'); if (!btn) return; memberPage = btn.dataset.tab; $$('#memberPanel .page').forEach(p => p.classList.toggle('active', p.id === 'm-' + memberPage)); renderTabs(); renderMemberPage(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('#adminTabs').addEventListener('click', e => { const btn = e.target.closest('.tab'); if (!btn) return; adminPage = btn.dataset.tab; $$('#adminPanel .page').forEach(p => p.classList.toggle('active', p.id === 'a-' + adminPage)); renderTabs(); renderAdminPage(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+function openMemberPage(id){ if (["prayer","worship","ethics"].includes(id)) id = "today"; memberPage = id; $$('#memberPanel .page').forEach(p => p.classList.toggle('active', p.id === 'm-' + id)); renderTabs(); renderMemberPage(); }
+function adminGo(id){ adminPage = id; $$('#adminPanel .page').forEach(p => p.classList.toggle('active', p.id === 'a-' + id)); renderTabs(); renderAdminPage(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ============ MEMBER PAGES ============ */
+function renderMemberPage(){
+  switch(memberPage){
+    case 'home': renderMemberHome(); break;
+    case 'prayer': renderMemberPrayer(); break;
+    case 'worship': renderMemberWorship(); break;
+    case 'ethics': renderMemberEthics(); break;
+    case 'group': renderMemberGroup(); break;
+    case 'feedback': renderMemberFeedback(); break;
+    case 'reports': renderMemberReports(); break;
+  }
+}
+
+function dayIndex(){ const j = jalali(); return j ? j.y * 372 + j.m * 31 + j.d : 0; }
+
+function renderMemberHome(){
+  const u = currentUser();
+  const today = scoreOn(u, dayKey()); const week = scoreRange(u, 7); const streak = streakOf(u);
+  const r = u.records[dayKey()] || {};
+  const idx = dayIndex();
+  const verses = DB.verses.length > 0 ? DB.verses : DEFAULT_VERSES;
+  const hadiths = DB.hadiths.length > 0 ? DB.hadiths : DEFAULT_HADITHS;
+  const verse = verses[idx % verses.length]; const hadith = hadiths[idx % hadiths.length];
+  const dailyMsg = DB.dailyMessage || '';
+  $('#m-home').innerHTML = `
+    <div class="hero"><div class="hero-content">
+      <h2>سلام ${esc(u.name)} </h2>
+      <div class="hero-date">${prettyDate()}${hijriLabel() ? ' • ' + hijriLabel() : ''}</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>${fa(today)}</b><span>امتیاز امروز</span></div>
+        <div class="hero-stat"><b>${fa(week)}</b><span>این هفته</span></div>
+        <div class="hero-stat"><b>${fa(streak)}</b><span>روز پیوسته</span></div>
+      </div>
+    </div></div>
+    ${dailyMsg ? `<div class="daily-msg"><div class="dm-title">پیام روز</div><div class="dm-text">${esc(dailyMsg)}</div></div>` : ''}
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> آیه امروز</div></div><div class="verse-box"><div class="verse-ar">${esc(verse.ar)}</div><div class="verse-fa">${esc(verse.fa)}</div><div class="verse-src">${esc(verse.src)}</div></div></div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> حدیث امروز</div></div><div class="hadith-box"><div class="hadith-text">${esc(hadith.text)}</div><div class="hadith-src">${esc(hadith.src)}</div></div></div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> نمازهای امروز</div><button class="btn btn-sm btn-ghost" onclick="openMemberPage('prayer')">ثبت</button></div>
+      ${PRAYERS.map(p => { const v = (r.prayers || {})[p.id]; const o = PRAYER_OPTIONS.find(x => x.v === v); return `<div class="mini-row"><span>نماز ${p.name}</span><span class="pill ${v > 0 ? 'pill-ok' : 'pill-no'}">${o ? o.label : 'ثبت نشده'}</span></div>`; }).join('')}
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> پیشرفت ۷ روز گذشته</div></div><div class="chart" id="m-weekChart"></div></div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> پوسته رنگی</div></div><div class="themes" id="m-themeSwatches"></div></div>
+  `;
+  renderChart('#m-weekChart', 7);
+  renderThemeSwatches();
+}
+
+function renderChart(sel, n){
+  const u = currentUser(); if (!u) return;
+  const items = [];
+  for (let i = n - 1; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); items.push({ d, score: scoreOn(u, dayKey(d)) }); }
+  const max = Math.max(10, ...items.map(x => x.score));
+  const maxScore = Math.max(...items.map(i => i.score));
+  const el = $(sel); if (!el) return;
+  el.innerHTML = items.map(x => { const h = Math.max(4, Math.round((x.score / max) * 100)); const label = new Intl.DateTimeFormat('fa-IR', { day:'numeric' }).format(x.d); const high = x.score === maxScore && x.score > 0 ? 'high' : ''; return `<div class="col" title="${prettyDate(x.d)} — ${fa(x.score)} امتیاز"><div class="bar ${high}" style="height:${h}%"></div><span class="col-label">${label}</span></div>`; }).join('');
+}
+
+function renderMemberPrayer(){
+  const r = ensureRecord(currentUser(), selKey());
+  $('#m-prayer').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> ثبت نمازهای امروز</div></div>
+    <p class="card-sub">امتیازها برای تشویق و پیگیری رشد است؛ نه سنجش ثواب واقعی.</p>
+    <div class="prayer-list">${PRAYERS.map(p => { const cur = r.prayers[p.id]; const has = (cur !== undefined && cur !== null); return `<div class="prayer-item"><div class="pr-name"><span class="dot"></span>نماز ${p.name}</div><div class="pbtns">${PRAYER_OPTIONS.map(o => `<button type="button" data-prayer="${p.id}" data-v="${o.v}" class="${has && String(cur) === String(o.v) ? 'on' : ''}">${o.label} <small>${fa(o.v)}</small></button>`).join('')}</div></div>`; }).join('')}</div>
+    <div class="mini-row" style="border:none;margin-top:10px"><span class="fw-bold">امتیاز نمازهای امروز</span><b style="color:var(--primary);font-size:16px" id="m-prayerScore">${fa(prayerSum(r))}</b></div></div>`;
+}
+$('#m-prayer').addEventListener('click', e => { const b = e.target.closest('button[data-prayer]'); if (!b || b.disabled) return; const r = ensureRecord(currentUser(), selKey()), id = b.dataset.prayer, v = Number(b.dataset.v); if (r.prayers[id] === v) delete r.prayers[id]; else { r.prayers[id] = v; party(b); } saveDB(); renderMemberPage(); refreshDerived(); });
+
+function renderMemberWorship(){
+  const r = ensureRecord(currentUser(), selKey());
+  const em = getExtraPointsMap();
+  const all = [...MUSTAHAB.map(m => ({ ...m, custom: false })), ...DB.customActivities.map(m => ({ ...m, custom: true }))];
+  const h = hijri();
+  const prog = h && DB.monthPrograms[h.m];
+  $('#m-worship').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> مستحبات و عبادات</div></div>
+      <div class="check-list">${all.map(m => `<label class="check-item ${r.extras[m.id] ? 'checked' : ''}"><input type="checkbox" data-extra="${m.id}" ${r.extras[m.id] ? 'checked' : ''}><span class="check-title">${esc(m.title)}${m.custom ? ' <span class="text-xs muted">(سفارشی)</span>' : ''}</span><span class="pts">+${fa(em[m.id] || m.points)}</span></label>`).join('')}</div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> قرآن</div></div>
+      <div class="row"><div class="input" style="display:flex;align-items:center;gap:8px;padding:5px 12px"><span class="text-sm muted">صفحات امروز:</span><input type="number" id="m-quranPages" min="0" max="200" value="${r.quran || 0}" style="border:none;background:transparent;outline:none;width:60px;font-family:inherit;font-size:14px;color:var(--text);text-align:center"><span class="text-xs muted">(هر صفحه ۱ امتیاز)</span></div></div>
+    </div>
+    ${prog ? `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> برنامه ماه ${prog.name}</div></div><p class="card-sub">${fa(h.d)} ${HIJRI_MONTHS[h.m-1]} ${fa(h.y)}</p><div class="check-list">${(prog.items || []).map(m => `<label class="check-item ${r.extras[m.id] ? 'checked' : ''}"><input type="checkbox" data-extra="${m.id}" ${r.extras[m.id] ? 'checked' : ''}><span class="check-title">${esc(m.title)}</span><span class="pts">+${fa(m.points)}</span></label>`).join('')}</div></div>` : ''}
+  `;
+}
+$('#m-worship').addEventListener('change', e => { const r = ensureRecord(currentUser(), selKey()); const cb = e.target.closest('input[data-extra]'); if (cb){ if (cb.checked) r.extras[cb.dataset.extra] = getExtraPointsMap()[cb.dataset.extra] || 1; else delete r.extras[cb.dataset.extra]; saveDB(); cb.closest('.check-item')?.classList.toggle('checked', cb.checked); refreshDerived(); return; } if (e.target.id === 'm-quranPages'){ let v = Math.max(0, Math.min(200, Number(e.target.value) || 0)); e.target.value = v; r.quran = v; saveDB(); refreshDerived(); } });
+
+function renderMemberEthics(){
+  const r = ensureRecord(currentUser(), selKey());
+  $('#m-ethics').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> جدول اخلاق روزانه</div></div>
+    <p class="card-sub">این بخش خودارزیابانه است و برای دیگران نمایش داده نمی‌شود.</p>
+    ${DB.ethics.length ? `<div class="check-list">${DB.ethics.map(item => `<label class="check-item ${r.ethics.includes(item) ? 'checked' : ''}"><input type="checkbox" data-ethic="${esc(item)}" ${r.ethics.includes(item) ? 'checked' : ''}><span class="check-title">${esc(item)}</span><span class="pts">+۵</span></label>`).join('')}</div>` : '<div class="empty"><div class="big"></div><p>هنوز ویژگی‌ای تعریف نشده.</p></div>'}
+    <div class="mini-row" style="border:none;margin-top:10px"><span class="fw-bold">امتیاز اخلاق امروز</span><b style="color:var(--primary);font-size:16px" id="m-ethicScore">${fa(r.ethics.length * 5)}</b></div></div>`;
+}
+$('#m-ethics').addEventListener('change', e => { const cb = e.target.closest('input[data-ethic]'); if (!cb) return; const r = ensureRecord(currentUser(), selKey()); const n = cb.dataset.ethic; if (cb.checked){ if (!r.ethics.includes(n)) r.ethics.push(n); } else r.ethics = r.ethics.filter(x => x !== n); saveDB(); const el = $('#m-ethicScore'); if (el) el.textContent = fa(r.ethics.length * 5); cb.closest('.check-item')?.classList.toggle('checked', cb.checked); refreshDerived(); });
+
+function renderMemberGroup(){
+  const comp = DB.settings.competitiveMode; const chatOn = DB.settings.allowPublicChat;
+  let chatHTML = chatOn
+    ? `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> چت عمومی اعضا</div><span class="pill pill-ok">${fa(DB.messages.length)} پیام</span></div><div class="chat-wrapper"><div class="chat-messages" id="m-chatMessages"></div><div class="chat-input"><textarea id="m-chatInput" placeholder="پیام خود را بنویسید..." rows="1"></textarea><button class="chat-send" id="m-chatSend" aria-label="ارسال"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 11.5L21 3l-5 18-4.5-7z"/></svg></button></div></div></div>`
+    : `<div class="card"><div class="chat-locked"><div class="big"></div><p>چت عمومی توسط مدیر موقتاً غیرفعال شده است.</p></div></div>`;
+  let rankHTML;
+  if (comp){
+    const rows = DB.users.map(u => ({ u, today: scoreOn(u, dayKey()), week: scoreRange(u, 7), total: totalOf(u) })).sort((a, b) => b.total - a.total || b.today - a.today);
+    const medals = ['','',''];
+    rankHTML = `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> رتبه‌بندی اعضا</div></div>${rows.length ? `<div class="table-wrap"><table><thead><tr><th>رتبه</th><th>عضو</th><th>امروز</th><th>۷ روز</th><th>کل</th></tr></thead><tbody>${rows.map((row, i) => `<tr class="${row.u.id === DB.currentUserId ? 'me' : ''}"><td class="rk r${i + 1}">${fa(i + 1)}</td><td>${esc(row.u.name)}</td><td>${fa(row.today)}</td><td>${fa(row.week)}</td><td><b>${fa(row.total)}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><p>هنوز عضوی در گروه نیست.</p></div>'}</div>`;
+  } else { rankHTML = `<div class="card"><div class="chat-locked"><div class="big"></div><p>حالت رقابتی توسط مدیر غیرفعال شده است.</p><p class="text-xs mt-1" style="opacity:.8">رقابت با خودت همیشه فعال است </p></div></div>`; }
+  $('#m-group').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> چالش گروهی</div></div><p class="fw-bold" style="color:var(--primary);font-size:14px">${esc(DB.challenge || 'چالش جدید به‌زودی اعلام می‌شود.')}</p></div>
+    <div class="card" style="padding:5px"><div style="display:flex;gap:4px"><button class="btn btn-sm" id="m-subtab-chat" onclick="memberGroupSub('chat')" style="flex:1">گفتگو</button><button class="btn btn-sm btn-ghost" id="m-subtab-rank" onclick="memberGroupSub('rank')" style="flex:1">رتبه‌بندی</button></div></div>
+    <div id="m-groupSub-chat">${chatHTML}</div>
+    <div id="m-groupSub-rank" class="hidden">${rankHTML}</div>
+  `;
+  if (chatOn){
+    renderMemberChat();
+    const input = $('#m-chatInput');
+    if (input){ input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMemberChat(); } }); input.addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 100) + 'px'; }); }
+    const send = $('#m-chatSend'); if (send) send.onclick = sendMemberChat;
+  }
+}
+function memberGroupSub(w){ const isChat = w === 'chat'; const c = $('#m-subtab-chat'), r = $('#m-subtab-rank'); if (c) c.className = 'btn btn-sm' + (isChat ? '' : ' btn-ghost'); if (r) r.className = 'btn btn-sm' + (isChat ? ' btn-ghost' : ''); $('#m-groupSub-chat')?.classList.toggle('hidden', !isChat); $('#m-groupSub-rank')?.classList.toggle('hidden', isChat); }
+function renderMemberChat(){
+  const me = currentUser(); const box = $('#m-chatMessages'); if (!box) return;
+  if (!DB.messages.length){ box.innerHTML = '<div class="chat-empty"><div class="big"></div><p>هنوز پیامی ارسال نشده.</p></div>'; return; }
+  box.innerHTML = DB.messages.map(m => { if (m.type === 'system') return `<div class="chat-sys">${esc(m.text)}</div>`; const own = m.userId === me.id; const canDel = isAdmin(me) || own; return `<div class="chat-msg ${own ? 'own' : ''}"><div class="chat-avatar">${esc(m.userName.charAt(0))}</div><div class="chat-body"><div class="chat-name">${esc(m.userName)}</div><div class="chat-bubble">${canDel ? `<button class="chat-del" data-msgid="${m.id}">×</button>` : ''}${esc(m.text)}</div><div class="chat-time">${formatTime(m.time)}</div></div></div>`; }).join('');
+  const old = me.lastRead; me.lastRead = Date.now(); if (Date.now() - old > 2000) saveDB();
+  renderTabs();
+  requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+}
+function sendMemberChat(){ const input = $('#m-chatInput'); if (!input) return; const text = input.value.trim(); if (!text) return; addMessage(currentUser().id, text); input.value = ''; input.style.height = 'auto'; renderMemberChat(); }
+$('#m-group').addEventListener('click', e => { const btn = e.target.closest('[data-msgid]'); if (!btn) return; const id = btn.dataset.msgid; openModal({ title: 'حذف پیام', body: '<p>آیا از حذف این پیام مطمئن هستید؟</p>', actions: [{ label: 'حذف', variant: 'btn-danger', onClick: () => deleteMessage(id) },{ label: 'انصراف', variant: 'btn-secondary' }] }); });
+
+/* ===== MEMBER FEEDBACK PAGE — پیام به کارگروه اخلاق و معنویات ===== */
+function renderMemberFeedback(){
+  const me = currentUser();
+  const myMessages = DB.feedback.filter(f => f.userId === me.id).sort((a, b) => b.time - a.time);
+  const repliedCount = myMessages.filter(f => f.reply).length;
+
+  $('#m-feedback').innerHTML = `
+    <div class="card">
+      <div class="card-header"><div class="card-title"><span class="emoji"></span> ارسال پیام به کارگروه</div></div>
+      <div class="feedback-intro">
+        <div class="feedback-intro-title">پیام شما به کارگروه اخلاق و معنویات برای بهتر شدن کارگروه</div>
+        <div class="feedback-intro-desc">این پیام فقط توسط اعضای کارگروه (مدیران) دیده می‌شود و می‌توانید پیشنهاد، انتقاد یا ایدهٔ خود را برای بهتر شدن گروه بنویسید. هر پیام به‌صورت جداگانه پاسخ داده می‌شود.</div>
+      </div>
+      <textarea class="textarea" id="m-feedbackText" placeholder="پیشنهاد، انتقاد یا ایده‌ای برای بهتر شدن کارگروه اخلاق و معنویات دارید؟ اینجا بنویسید..." maxlength="1000" rows="4"></textarea>
+      <div class="mini-row" style="border:none;margin-top:8px;padding:8px 0 0">
+        <span class="text-xs muted" id="m-feedbackCounter">۰/۱۰۰۰</span>
+        <button class="btn" onclick="submitFeedback()">ارسال به کارگروه</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="emoji"></span> پیام‌های شما به کارگروه (${fa(myMessages.length)})</div>
+        ${repliedCount > 0 ? `<span class="pill pill-reply">${fa(repliedCount)} پاسخ از کارگروه</span>` : ''}
+      </div>
+      ${myMessages.length ? myMessages.map(f => `
+        <div class="feedback-thread">
+          <div class="feedback-thread-header">
+            <div class="chat-avatar">${esc(me.name.charAt(0))}</div>
+            <span class="feedback-thread-name">شما</span>
+            <span class="feedback-thread-time">${formatDateTime(f.time)}</span>
+          </div>
+          <div class="feedback-thread-body">${esc(f.text)}</div>
+          <div class="feedback-actions">
+            ${f.reply
+              ? `<span class="pill pill-reply">پاسخ داده شده</span>`
+              : f.read
+                ? `<span class="pill pill-ok">کارگروه خوانده</span>`
+                : `<span class="pill pill-no">در انتظار مشاهده</span>`}
+          </div>
+          ${f.reply ? `
+            <div class="feedback-reply-box">
+              <div class="feedback-reply-head">پاسخ کارگروه اخلاق و معنویات</div>
+              <div class="feedback-reply-body">${esc(f.reply)}</div>
+              <div class="feedback-reply-meta">${esc(f.replyBy || 'کارگروه')} • ${formatDateTime(f.replyTime)}</div>
+            </div>` : ''}
+        </div>
+      `).join('') : '<div class="empty"><div class="big"></div><p>هنوز پیامی به کارگروه ارسال نکرده‌اید.</p></div>'}
+    </div>
+  `;
+
+  const ta = $('#m-feedbackText');
+  const counter = $('#m-feedbackCounter');
+  if (ta && counter){ ta.addEventListener('input', () => { counter.textContent = `${fa(ta.value.length)}/۱۰۰۰`; }); }
+}
+
+function submitFeedback(){
+  const me = currentUser();
+  const ta = $('#m-feedbackText'); if (!ta) return;
+  const text = (ta.value || '').trim();
+  if (!text){ toast('متن پیام را وارد کنید', ''); return; }
+  if (text.length < 5){ toast('پیام خیلی کوتاه است (حداقل ۵ حرف)', ''); return; }
+  if (text.length > 1000){ toast('پیام خیلی طولانی است', ''); return; }
+  addFeedback(me.id, text);
+  toast('پیام شما به کارگروه ارسال شد ', '');
+  renderMemberFeedback();
+  renderTabs();
+}
+
+function renderMemberReports(){
+  const u = currentUser();
+  const today = scoreOn(u, dayKey()); const week = scoreRange(u, 7); const month = scoreRange(u, 30); const total = totalOf(u); const active = activeDaysOf(u);
+  const pc = Object.values(u.records).reduce((s, r) => s + Object.values(r.prayers || {}).filter(v => v > 0).length, 0);
+  $('#m-reports').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> گزارش من</div><span class="pill pill-ok">${rankBadge(total)}</span></div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(today)}</div><div class="stat-label">امروز</div></div></div>
+      <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(week)}</div><div class="stat-label">۷ روز</div></div></div>
+      <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(month)}</div><div class="stat-label">۳۰ روز</div></div></div>
+      <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(total)}</div><div class="stat-label">کل</div></div></div>
+      <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(active)}</div><div class="stat-label">روز فعال</div></div></div>
+      <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(pc)}</div><div class="stat-label">نماز</div></div></div>
+    </div></div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> روند ۱۴ روز گذشته</div></div><div class="chart" id="m-monthChart"></div></div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> تقویم ۳۰ روز</div></div><div class="cal-grid" id="m-calendar"></div></div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> دفتر محاسبه نفس</div></div><textarea class="textarea" id="m-noteBox" placeholder="امروز چه کردم؟ چه چیزی را می‌توانم بهتر کنم؟"></textarea><p class="text-xs muted mt-1">این یادداشت فقط برای خودت ذخیره می‌شود.</p></div>
+  `;
+  renderChart('#m-monthChart', 14);
+  const cells = []; for (let i = 29; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); cells.push({ d, score: scoreOn(u, dayKey(d)) }); }
+  const maxC = Math.max(1, ...cells.map(c => c.score));
+  $('#m-calendar').innerHTML = cells.map(c => { const lvl = c.score === 0 ? 0 : Math.min(4, Math.ceil((c.score / maxC) * 4)); const j = jalali(c.d); return `<div class="cal-cell l${lvl}" title="${prettyDate(c.d)} — ${fa(c.score)}">${j ? fa(j.d) : ''}</div>`; }).join('');
+  const nb = $('#m-noteBox'); if (nb){ const r = u.records[dayKey()]; nb.value = (r && r.note) ? r.note : ''; }
+}
+const saveNote = debounce(value => { const r = ensureRecord(currentUser(), selKey()); r.note = value; saveDB(); }, 600);
+$('#m-reports').addEventListener('input', e => { if (e.target.id === 'm-noteBox') saveNote(e.target.value); });
+
+/* ============ ADMIN PAGES ============ */
+function renderAdminPage(){
+  if (!isAdmin()){ goLogin(); return; }
+  switch(adminPage){
+    case 'dashboard': renderAdminDashboard(); break;
+    case 'requests': renderAdminRequests(); break;
+    case 'members': renderAdminMembers(); break;
+    case 'content': renderAdminContent(); break;
+    case 'reports': renderAdminReports(); break;
+    case 'chat': renderAdminChat(); break;
+    case 'feedback': renderAdminFeedback(); break;
+    case 'settings': renderAdminSettings(); break;
+    case 'backup': renderAdminBackup(); break;
+  }
+}
+
+function renderAdminDashboard(){
+  const totalMembers = DB.users.length;
+  const activeToday = DB.users.filter(u => scoreOn(u, dayKey()) > 0).length;
+  const groupTotal = DB.users.reduce((s, u) => s + totalOf(u), 0);
+  const msgs = DB.messages.filter(m => m.type !== 'system').length;
+  const unreadFb = unreadFeedbackCount();
+  const totalFb = DB.feedback.length;
+  const topUsers = [...DB.users].map(u => ({ u, total: totalOf(u), today: scoreOn(u, dayKey()) })).sort((a, b) => b.total - a.total).slice(0, 5);
+  $('#a-dashboard').innerHTML = `
+    <div class="hero">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:4px">پنل مدیریت</h2>
+      <p style="opacity:.85;font-size:12.5px">خوش آمدی ${esc(currentUser().name)} — مدیر</p>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> آمار کلی</div></div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(totalMembers)}</div><div class="stat-label">اعضا</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(activeToday)}</div><div class="stat-label">فعال امروز</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(groupTotal)}</div><div class="stat-label">امتیاز گروه</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(msgs)}</div><div class="stat-label">چت عمومی</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(totalFb)}</div><div class="stat-label">پیام به کارگروه</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value" style="color:var(--danger)">${fa(unreadFb)}</div><div class="stat-label">خوانده‌نشده</div></div></div>
+      </div>
+      ${unreadFb > 0 ? `<div style="margin-top:12px;background:var(--primary-light);border-radius:10px;padding:10px 12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span><strong>${fa(unreadFb)}</strong> پیام جدید از اعضا به کارگروه دارید</span><button class="btn btn-sm" onclick="adminGo('feedback')">مشاهده</button></div>` : ''}
+    </div>
+    ${pendingReqCount() ? `<div class="daily-msg"><div class="dm-text">${fa(pendingReqCount())} درخواست عضویت منتظر تأیید شماست.</div><button class="btn btn-sm mt-1" onclick="adminGo('requests')">بررسی درخواست‌ها</button></div>` : ''}
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> ۵ نفر برتر</div></div>
+      ${topUsers.length ? topUsers.map((row, i) => `<div class="mini-row"><span>${fa(i + 1)} ${esc(row.u.name)}</span><span><b style="color:var(--primary)">${fa(row.total)}</b> <span class="text-xs muted">(${fa(row.today)} امروز)</span></span></div>`).join('') : '<div class="empty"><div class="big"></div><p>هنوز عضوی وجود ندارد.</p></div>'}
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> دسترسی سریع</div></div><div class="row"><button class="btn" onclick="adminGo('feedback')">پیام‌های کارگروه</button><button class="btn btn-secondary" onclick="adminGo('members')">مدیریت اعضا</button><button class="btn btn-secondary" onclick="adminGo('content')">مدیریت محتوا</button><button class="btn btn-secondary" onclick="adminGo('settings')">تنظیمات</button></div></div>
+  `;
+}
+
+function renderAdminMembers(){
+  $('#a-members').innerHTML = `
+    <div class="card">
+      <div class="card-header"><div class="card-title"><span class="emoji"></span> اعضا (${fa(DB.users.length)})</div><button class="btn btn-sm" onclick="openAddMember()">+ افزودن</button></div>
+      <p class="card-sub">مدیران می‌توانند اعضای عادی را ویرایش یا حذف کنند. افزودن مدیر از بخش تنظیمات انجام می‌شود.</p>
+      ${DB.users.length ? `<div>${DB.users.map(u => {
+        const roleLabel = u.role === 'admin' ? 'مدیر' : 'عضو';
+        const roleClass = u.role === 'admin' ? 'pill-admin' : 'pill-member';
+        const canDel = canDeleteUser(u); const canRen = canRenameUser(u);
+        return `<div class="mini-row" style="flex-wrap:wrap;gap:8px;padding:12px 0">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:150px">
+            <div class="chat-avatar" style="width:36px;height:36px;font-size:13px">${esc(u.name.charAt(0))}</div>
+            <div style="min-width:0"><div style="font-weight:700">${esc(u.name)}</div><div class="text-xs muted">${u.phone ? `<span dir="ltr">${fa(u.phone)}</span> • ` : ''}${fa(totalOf(u))} امتیاز • ${fa(activeDaysOf(u))} روز فعال</div></div>
+          </div>
+          <span class="pill ${roleClass}">${roleLabel}</span>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            ${canRen ? `<button class="btn btn-sm btn-ghost" onclick="openRenameUserModal('${u.id}')">ویرایش نام</button>` : ''}
+            ${canDel ? `<button class="btn btn-sm btn-danger" onclick="removeMember('${u.id}')">حذف</button>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>` : '<div class="empty"><div class="big"></div><p>هنوز عضوی وجود ندارد.</p></div>'}
+    </div>`;
+}
+
+function renderAdminContent(){
+  const tabs = [
+    { id:'challenge', label:'چالش', emoji:'' },
+    { id:'daily', label:'پیام روز', emoji:'' },
+    { id:'verses', label:'آیات', emoji:'' },
+    { id:'hadiths', label:'احادیث', emoji:'' },
+    { id:'months', label:'اعمال ماه', emoji:'' },
+    { id:'activities', label:'فعالیت‌ها', emoji:'' },
+    { id:'ethics', label:'اخلاق', emoji:'' }
+  ];
+  let body = '';
+  switch(adminContentTab){
+    case 'challenge': body = renderChallengeMgmt(); break;
+    case 'daily': body = renderDailyMsgMgmt(); break;
+    case 'verses': body = renderVersesMgmt(); break;
+    case 'hadiths': body = renderHadithsMgmt(); break;
+    case 'months': body = renderMonthsMgmt(); break;
+    case 'activities': body = renderActivitiesMgmt(); break;
+    case 'ethics': body = renderEthicsMgmt(); break;
+  }
+  $('#a-content').innerHTML = `<div class="card" style="padding:6px"><div class="sub-tabs">${tabs.map(t => `<button class="sub-tab ${adminContentTab === t.id ? 'active' : ''}" onclick="setAdminContentTab('${t.id}')">${t.emoji} ${t.label}</button>`).join('')}</div></div>${body}`;
+}
+function setAdminContentTab(id){ adminContentTab = id; renderAdminContent(); }
+function renderChallengeMgmt(){ return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> چالش گروهی</div></div><p class="card-sub">این چالش در صفحه گروه همه اعضا نمایش داده می‌شود.</p><div class="row"><input type="text" class="input" id="a-newChallenge" value="${esc(DB.challenge)}" placeholder="عنوان چالش"><button class="btn" onclick="setChallenge()">ذخیره</button></div></div>`; }
+function renderDailyMsgMgmt(){ return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> پیام روز</div></div><p class="card-sub">این پیام در صفحه خانه همه اعضا نمایش داده می‌شود.</p><div class="row"><input type="text" class="input" id="a-dailyMessage" value="${esc(DB.dailyMessage || '')}" placeholder="مثلاً: امروز روز خوبی برای شروع دوباره است"><button class="btn" onclick="saveDailyMessage()">ذخیره</button></div></div>`; }
+function renderVersesMgmt(){
+  return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> آیات (${fa(DB.verses.length)})</div></div>
+    <p class="card-sub">آیه روز به‌صورت چرخشی از این فهرست انتخاب می‌شود.</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+      <input type="text" class="input" id="a-verseAr" placeholder="متن عربی" style="direction:rtl;font-family:'Traditional Arabic',serif">
+      <input type="text" class="input" id="a-verseFa" placeholder="ترجمه فارسی">
+      <input type="text" class="input" id="a-verseSrc" placeholder="منبع">
+      <button class="btn" onclick="addVerse()">+ افزودن آیه</button>
+    </div>
+    <div class="scroll-box">${DB.verses.length ? DB.verses.map((v, i) => `<div class="mini-row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;direction:rtl;font-family:'Traditional Arabic',serif">${esc(v.ar)}</div><div class="text-sm muted" style="margin-top:2px">${esc(v.fa)}</div><div class="text-xs muted" style="opacity:.7">${esc(v.src)}</div></div><button class="btn btn-sm btn-danger" onclick="removeVerse(${i})">حذف</button></div>`).join('') : '<div class="empty"><p>هیچ آیه‌ای ثبت نشده.</p></div>'}</div></div>`;
+}
+function renderHadithsMgmt(){
+  return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> احادیث (${fa(DB.hadiths.length)})</div></div>
+    <p class="card-sub">حدیث روز به‌صورت چرخشی از این فهرست انتخاب می‌شود.</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+      <input type="text" class="input" id="a-hadithText" placeholder="متن حدیث">
+      <input type="text" class="input" id="a-hadithSrc" placeholder="منبع / راوی">
+      <button class="btn" onclick="addHadith()">+ افزودن حدیث</button>
+    </div>
+    <div class="scroll-box">${DB.hadiths.length ? DB.hadiths.map((h, i) => `<div class="mini-row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${esc(h.text)}</div><div class="text-xs muted">${esc(h.src)}</div></div><button class="btn btn-sm btn-danger" onclick="removeHadith(${i})">حذف</button></div>`).join('') : '<div class="empty"><p>هیچ حدیثی ثبت نشده.</p></div>'}</div></div>`;
+}
+function renderMonthsMgmt(){
+  const m = adminMonthSelected || 7;
+  const prog = DB.monthPrograms[m] || { name: HIJRI_MONTHS[m - 1], items: [] };
+  const opts = [1,2,3,4,5,6,7,8,9,10,11,12].map(x => `<option value="${x}" ${m === x ? 'selected' : ''}>${HIJRI_MONTHS[x-1]}</option>`).join('');
+  return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> اعمال ماه (${prog.name || HIJRI_MONTHS[m-1]})</div></div>
+    <p class="card-sub">اعمال مناسبتی هر ماه قمری را مدیریت کنید.</p>
+    <div class="row mb-2"><select class="select" onchange="selectAdminMonth(Number(this.value))">${opts}</select></div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+      <input type="text" class="input" id="a-monthItemTitle" placeholder="عنوان عمل جدید">
+      <div class="row"><input type="number" class="input" id="a-monthItemPoints" placeholder="امتیاز" value="5" min="1" max="50" style="flex:1"><button class="btn" onclick="addMonthItem()">+ افزودن</button></div>
+    </div>
+    <div class="scroll-box">${(prog.items || []).length ? prog.items.map((it, i) => `<div class="mini-row"><span>${esc(it.title)} <span class="pts">+${fa(it.points)}</span></span><button class="btn btn-sm btn-danger" onclick="removeMonthItem(${i})">حذف</button></div>`).join('') : '<div class="empty"><p>برای این ماه عملی ثبت نشده.</p></div>'}</div></div>`;
+}
+function selectAdminMonth(m){ adminMonthSelected = m; renderAdminContent(); }
+function renderActivitiesMgmt(){
+  return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> فعالیت‌های سفارشی</div></div>
+    <p class="card-sub">این فعالیت‌ها به همه اعضا نمایش داده می‌شوند.</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+      <input type="text" class="input" id="a-newActivity" placeholder="عنوان فعالیت">
+      <div class="row"><input type="number" class="input" id="a-newActivityPts" placeholder="امتیاز" value="5" min="1" max="50" style="flex:1"><button class="btn" onclick="addActivity()">+ افزودن</button></div>
+    </div>
+    <div class="scroll-box">${DB.customActivities.length ? DB.customActivities.map((a, i) => `<div class="mini-row"><span>${esc(a.title)} <span class="pts">+${fa(a.points)}</span></span><button class="btn btn-sm btn-danger" onclick="removeActivity(${i})">حذف</button></div>`).join('') : '<div class="empty"><p>هنوز فعالیت سفارشی اضافه نشده.</p></div>'}</div></div>`;
+}
+function renderEthicsMgmt(){
+  return `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> ویژگی‌های اخلاقی</div></div>
+    <div class="row mb-2"><input type="text" class="input" id="a-newEthic" placeholder="نام ویژگی جدید" style="flex:1;min-width:130px"><button class="btn" onclick="addEthic()">افزودن</button></div>
+    <div class="scroll-box">${DB.ethics.length ? DB.ethics.map((e, i) => `<div class="mini-row"><span>${esc(e)}</span><button class="btn btn-sm btn-danger" onclick="removeEthic(${i})">حذف</button></div>`).join('') : '<div class="empty"><p>فهرست خالی است.</p></div>'}</div></div>`;
+}
+
+function renderAdminReports(){
+  $('#a-reports').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> گزارش پیشرفت همه</div></div>
+      ${DB.users.length ? `<div class="table-wrap"><table><thead><tr><th>عضو</th><th>نقش</th><th>امروز</th><th>۷ روز</th><th>۳۰ روز</th><th>کل</th><th>روز فعال</th></tr></thead><tbody>${DB.users.map(u => { const rl = u.role === 'admin' ? 'مدیر' : 'عضو'; return `<tr class="${u.id === currentUser().id ? 'me' : ''}"><td>${esc(u.name)}</td><td class="text-xs">${rl}</td><td>${fa(scoreOn(u, dayKey()))}</td><td>${fa(scoreRange(u, 7))}</td><td>${fa(scoreRange(u, 30))}</td><td><b>${fa(totalOf(u))}</b></td><td>${fa(activeDaysOf(u))}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty"><p>هنوز عضوی وجود ندارد.</p></div>'}
+    </div>`;
+}
+
+function renderAdminChat(){
+  const msgs = DB.messages.filter(m => m.type !== 'system');
+  $('#a-chat').innerHTML = `<div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> مدیریت چت عمومی</div><span class="pill pill-ok">${fa(msgs.length)} پیام</span></div>
+    <p class="card-sub">می‌توانید هر پیامی را حذف کنید.</p>
+    <div class="scroll-box" style="max-height:500px;display:flex;flex-direction:column;gap:8px">${msgs.length ? msgs.map(m => `<div class="mini-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:12.5px;color:var(--primary)">${esc(m.userName)}</div><div style="font-size:13px;margin-top:2px;word-break:break-word">${esc(m.text)}</div><div class="text-xs muted" style="margin-top:3px">${formatTime(m.time)}</div></div><button class="btn btn-sm btn-danger" onclick="confirmDeleteMsg('${m.id}')">حذف</button></div>`).join('') : '<div class="empty"><p>هنوز پیامی ارسال نشده.</p></div>'}</div></div>`;
+}
+function confirmDeleteMsg(id){ openModal({ title: 'حذف پیام', body: '<p>آیا از حذف این پیام مطمئن هستید؟</p>', actions: [{ label: 'حذف', variant: 'btn-danger', onClick: () => deleteMessage(id) },{ label: 'انصراف', variant: 'btn-secondary' }] }); }
+
+/* ===== ADMIN FEEDBACK PAGE — پیام‌های اعضا به کارگروه ===== */
+function renderAdminFeedback(){
+  const all = [...DB.feedback].sort((a, b) => {
+    if (a.reply && !b.reply) return 1;
+    if (!a.reply && b.reply) return -1;
+    return b.time - a.time;
+  });
+  const unread = DB.feedback.filter(f => !f.read).length;
+  const replied = DB.feedback.filter(f => f.reply).length;
+  const waiting = DB.feedback.filter(f => !f.reply).length;
+
+  $('#a-feedback').innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="emoji"></span> پیام‌های اعضا به کارگروه اخلاق و معنویات</div>
+        <span class="pill ${unread > 0 ? 'pill-reply' : 'pill-ok'}">${unread > 0 ? fa(unread) + ' خوانده‌نشده' : 'همه خوانده‌شده'}</span>
+      </div>
+      <p class="card-sub">اعضا پیام‌هایشان را برای <strong>بهتر شدن کارگروه اخلاق و معنویات</strong> ارسال می‌کنند. شما به‌عنوان نمایندهٔ کارگروه می‌توانید به هر پیام پاسخ دهید. پاسخ شما زیر همان پیام در پنل عضو نمایش داده می‌شود.</p>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(all.length)}</div><div class="stat-label">کل پیام‌ها</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(waiting)}</div><div class="stat-label">در انتظار پاسخ</div></div></div>
+        <div class="stat-card"><div class="stat-icon"></div><div><div class="stat-value">${fa(replied)}</div><div class="stat-label">پاسخ داده‌شده</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title"><span class="emoji"></span> فهرست پیام‌ها</div></div>
+      ${all.length ? all.map(f => `
+        <div class="feedback-thread">
+          <div class="feedback-thread-header">
+            <div class="chat-avatar">${esc(f.userName.charAt(0))}</div>
+            <span class="feedback-thread-name">${esc(f.userName)}</span>
+            <span class="feedback-thread-time">${formatDateTime(f.time)}</span>
+            ${!f.read ? '<span class="pill pill-reply">جدید</span>' : ''}
+          </div>
+          <div class="feedback-thread-body">${esc(f.text)}</div>
+          ${f.reply ? `
+            <div class="feedback-reply-box">
+              <div class="feedback-reply-head">پاسخ ارسال‌شده توسط ${esc(f.replyBy || 'کارگروه')}</div>
+              <div class="feedback-reply-body">${esc(f.reply)}</div>
+              <div class="feedback-reply-meta">${formatDateTime(f.replyTime)}</div>
+            </div>` : ''}
+          <div class="feedback-reply-form">
+            <textarea class="textarea" id="reply-${f.id}" placeholder="${f.reply ? 'ویرایش پاسخ...' : 'پاسخ خود را به این عضو بنویسید...'}" rows="2">${esc(f.reply || '')}</textarea>
+            <div class="feedback-reply-actions">
+              <button class="btn btn-sm" onclick="submitAdminReply('${f.id}')">${f.reply ? 'ویرایش پاسخ' : 'ارسال پاسخ'}</button>
+              <button class="btn btn-sm btn-danger" onclick="confirmDeleteFeedback('${f.id}')">حذف پیام</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<div class="empty"><div class="big"></div><p>هنوز پیامی از اعضا دریافت نشده است.</p></div>'}
+    </div>
+  `;
+
+  // Mark all as read
+  let changed = false;
+  DB.feedback.forEach(f => { if (!f.read){ f.read = true; changed = true; } });
+  if (changed){ saveDB(); renderTabs(); }
+}
+
+function submitAdminReply(id){
+  const ta = $(`#reply-${id}`);
+  if (!ta) return;
+  const text = (ta.value || '').trim();
+  if (!text){ toast('متن پاسخ را وارد کنید', ''); return; }
+  if (text.length < 3){ toast('پاسخ خیلی کوتاه است', ''); return; }
+  if (text.length > 1000){ toast('پاسخ خیلی طولانی است', ''); return; }
+  replyToFeedback(id, text);
+  toast('پاسخ ارسال شد ', '');
+  renderAdminFeedback();
+  renderTabs();
+}
+
+function confirmDeleteFeedback(id){
+  openModal({
+    title: 'حذف پیام',
+    body: '<p>آیا از حذف این پیام مطمئن هستید؟ این عمل قابل بازگشت نیست.</p>',
+    actions: [
+      { label: 'حذف', variant: 'btn-danger', onClick: () => { deleteFeedback(id); toast('پیام حذف شد', ''); renderAdminFeedback(); renderTabs(); } },
+      { label: 'انصراف', variant: 'btn-secondary' }
+    ]
+  });
+}
+
+/* ============ مدیریت مدیران ============ */
+const isFounder = u => !!u && u.role === 'admin' && ADMINS.some(a => a.key === u.adminKey);
+function canManageAdmin(t){ const me = currentUser(); if (!isFounder(me) || !t || t.role !== 'admin' || t.id === me.id) return false; return !isFounder(t) || me.adminKey === MAIN_ADMIN; }
+function fillAdminSelect(){ $('#adIdent').innerHTML = DB.users.filter(u => u.role === 'admin').map(u => `<option value="${u.adminKey}">${esc(u.name)}</option>`).join(''); }
+function adminsCard(){
+  if (!isFounder(currentUser())) return '';
+  return `<div class="card stack"><div class="card-title">مدیران</div>
+    ${DB.users.filter(u => u.role === 'admin').map(u => `<div class="mini-row" style="flex-wrap:wrap;gap:8px"><span>${esc(u.name)}${u.adminKey === MAIN_ADMIN ? ' (مدیر اصلی)' : ''}</span><span>${canManageAdmin(u) ? `<button class="btn btn-sm btn-ghost" onclick="resetAdminPass('${u.id}')">رمز جدید</button> ` : ''}${canManageAdmin(u) && !isFounder(u) ? `<button class="btn btn-sm btn-danger" onclick="removeAdmin('${u.id}')">حذف</button>` : ''}</span></div>`).join('')}
+    <label class="fld"><span>نام</span><input type="text" class="input" id="na-first"></label>
+    <label class="fld"><span>نام خانوادگی</span><input type="text" class="input" id="na-last"></label>
+    <label class="fld"><span>رمز اولیهٔ مدیر جدید</span><input type="password" class="input" id="na-pass" autocomplete="new-password"></label>
+    <button class="btn" onclick="addAdmin()">افزودن مدیر</button></div>`;
+}
+function addAdmin(){
+  if (!isFounder(currentUser())) return;
+  const first = $('#na-first').value.trim(), last = $('#na-last').value.trim(), pass = $('#na-pass').value.trim();
+  if (first.length < 2 || last.length < 2) return toast('نام و نام خانوادگی را وارد کنید', '');
+  if (!isStrongPassword(pass)) return toast('رمز باید حداقل ۶ کاراکتر و شامل حرف و عدد باشد', '');
+  const name = first + ' ' + last;
+  if (DB.users.some(u => u.role === 'admin' && u.name === name)) return toast('مدیری با این نام وجود دارد', '');
+  const key = 'x' + uid();
+  DB.users.push({ id: 'admin-' + key, extraAdmin: true, adminKey: key, role: 'admin', first, last, name, birth: null, joinDate: Date.now(), records: {}, lastRead: Date.now(), pwHash: hashCode(pass) });
+  saveDB(); fillAdminSelect(); renderAdminSettings(); toast('مدیر افزوده شد', '');
+}
+function resetAdminPass(id){
+  const t = DB.users.find(u => u.id === id); if (!canManageAdmin(t)) return;
+  openModal({ title: 'رمز جدید برای ' + esc(t.name), body: '<input type="password" class="input" id="na-reset" autocomplete="new-password">', actions: [
+    { label: 'ذخیره', variant: 'btn', onClick: () => { const p = $('#na-reset').value.trim(), u = DB.users.find(x => x.id === id); if (!canManageAdmin(u)) return; if (!isStrongPassword(p)){ toast('رمز باید حداقل ۶ کاراکتر و شامل حرف و عدد باشد', ''); return false; } u.pwHash = hashCode(p); saveDB(); toast('رمز تغییر کرد', ''); } },
+    { label: 'انصراف', variant: 'btn-secondary' } ]});
+}
+function removeAdmin(id){
+  const t = DB.users.find(u => u.id === id); if (!canManageAdmin(t) || isFounder(t)) return;
+  openModal({ title: 'حذف مدیر', body: `<p>«${esc(t.name)}» حذف شود؟</p>`, actions: [
+    { label: 'حذف', variant: 'btn-danger', onClick: () => { DB.users = DB.users.filter(u => u.id !== id); saveDB(); fillAdminSelect(); renderAll(); toast('مدیر حذف شد', ''); } },
+    { label: 'انصراف', variant: 'btn-secondary' } ]});
+}
+
+function renderAdminSettings(){
+  const usingInitial = currentUser() && currentUser().pwHash === hashCode(INITIAL_ADMIN_PASS);
+  const modeLabel = Storage.mode === 'local' ? 'دائمی' : Storage.mode === 'session' ? 'موقت' : 'فقط حافظه';
+  $('#a-settings').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> تنظیمات گروه</div></div>
+      <div class="setting-row"><div class="setting-info"><div class="setting-title">حالت رقابتی</div><div class="setting-desc">وقتی فعال باشد، رتبه‌بندی برای اعضا نمایش داده می‌شود.</div></div><label class="switch"><input type="checkbox" id="a-competitiveToggle" ${DB.settings.competitiveMode ? 'checked' : ''}><span class="slider"></span></label></div>
+      <div class="setting-row"><div class="setting-info"><div class="setting-title">چت عمومی</div><div class="setting-desc">امکان ارسال پیام در چت عمومی توسط اعضا.</div></div><label class="switch"><input type="checkbox" id="a-chatToggle" ${DB.settings.allowPublicChat ? 'checked' : ''}><span class="slider"></span></label></div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> وضعیت ذخیره‌سازی</div></div>
+      <div class="mini-row"><span>حالت</span><b>${modeLabel}</b></div>
+      <div class="mini-row"><span>اندازهٔ داده</span><b>${fa(Math.round(JSON.stringify(DB).length / 1024))} کیلوبایت</b></div>
+      <div class="row mt-2"><button class="btn btn-ghost" onclick="saveDB();toast('ذخیره شد','')">ذخیرهٔ فوری</button><button class="btn btn-ghost" onclick="window.diagnoseStorage()">دیباگ</button></div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> نام گروه</div></div>
+      <div class="row"><input type="text" class="input" id="a-groupName" value="${esc(DB.settings.groupName)}"><button class="btn" onclick="saveGroupName()">ذخیره</button></div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> تغییر رمز من</div></div>
+      <p class="card-sub">هر مدیر فقط رمز خودش را تغییر می‌دهد. رمز جدید حداقل ۶ کاراکتر و شامل حرف و عدد باشد.${usingInitial ? '<br><span style="color:var(--warning)">هنوز رمز اولیه را عوض نکرده‌اید؛ بهتر است همین حالا عوض کنید.</span>' : ''}</p>
+      <label class="fld"><span>رمز فعلی</span><input type="password" class="input" id="a-curPass" autocomplete="current-password"></label>
+      <label class="fld"><span>رمز جدید</span><input type="password" class="input" id="a-newPass" autocomplete="new-password"></label>
+      <label class="fld"><span>تکرار رمز جدید</span><input type="password" class="input" id="a-newPass2" autocomplete="new-password"></label>
+      <button class="btn" onclick="changeOwnPassword()">ذخیره رمز</button>
+    </div>
+    ${adminsCard()}
+  `;
+  $('#a-competitiveToggle').onchange = e => { DB.settings.competitiveMode = e.target.checked; saveDB(); toast(e.target.checked ? 'حالت رقابتی فعال شد' : 'غیرفعال شد', ''); };
+  $('#a-chatToggle').onchange = e => { DB.settings.allowPublicChat = e.target.checked; saveDB(); toast(e.target.checked ? 'چت فعال شد' : 'چت غیرفعال شد', ''); };
+}
+function saveGroupName(){ const v = $('#a-groupName').value.trim(); if (!v) return; DB.settings.groupName = v; saveDB(); renderTopbar(); toast('نام گروه ذخیره شد'); }
+function changeOwnPassword(){
+  const me = currentUser(); if (!me || me.role !== 'admin') return;
+  const cur = ($('#a-curPass').value || '').trim(), n1 = ($('#a-newPass').value || '').trim(), n2 = ($('#a-newPass2').value || '').trim();
+  if (!cur || !n1 || !n2){ toast('همهٔ فیلدها را پر کنید', ''); return; }
+  if (hashCode(cur) !== me.pwHash){ toast('رمز فعلی درست نیست', ''); return; }
+  if (!isStrongPassword(n1)){ toast('رمز باید حداقل ۶ کاراکتر و شامل حرف و عدد باشد', ''); return; }
+  if (n1 !== n2){ toast('تکرار رمز یکسان نیست', ''); return; }
+  if (n1 === cur){ toast('رمز جدید باید با رمز فعلی فرق داشته باشد', ''); return; }
+  me.pwHash = hashCode(n1); saveDB(); renderAdminSettings(); toast('رمز شما تغییر کرد', '');
+}
+
+function renderAdminBackup(){
+  $('#a-backup').innerHTML = `
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> پشتیبان‌گیری</div></div>
+      <p class="card-sub">فایل JSON شامل همهٔ داده‌ها، اعضا، پیام‌ها و تنظیمات است.</p>
+      <div class="row"><button class="btn" onclick="exportBackup()">دریافت فایل</button><button class="btn btn-ghost" onclick="document.getElementById('a-importFile').click()">بازیابی</button></div>
+      <input type="file" id="a-importFile" accept="application/json" hidden>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title"><span class="emoji"></span> اطلاعات پایگاه داده</div></div>
+      <div class="mini-row"><span>تعداد اعضا</span><b>${fa(DB.users.length)}</b></div>
+      <div class="mini-row"><span>چت عمومی</span><b>${fa(DB.messages.length)}</b></div>
+      <div class="mini-row"><span>پیام به کارگروه</span><b>${fa(DB.feedback.length)}</b></div>
+      <div class="mini-row"><span>فعالیت‌های سفارشی</span><b>${fa(DB.customActivities.length)}</b></div>
+      <div class="mini-row"><span>آیات</span><b>${fa(DB.verses.length)}</b></div>
+      <div class="mini-row"><span>احادیث</span><b>${fa(DB.hadiths.length)}</b></div>
+      <div class="mini-row"><span>نسخه</span><b>${fa(DB.version)}</b></div>
+      <div class="mini-row"><span>حالت ذخیره‌سازی</span><b>${Storage.mode}</b></div>
+    </div>`;
+  $('#a-importFile').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data || !Array.isArray(data.users)) throw new Error('invalid');
+        const meId = DB.currentUserId; DB = data;
+        if (!Array.isArray(DB.ethics) || !DB.ethics.length) DB.ethics = [...DEFAULT_ETHICS];
+        if (!Array.isArray(DB.customActivities)) DB.customActivities = [];
+        if (!Array.isArray(DB.messages)) DB.messages = [];
+        if (!Array.isArray(DB.feedback)) DB.feedback = [];
+        if (!Array.isArray(DB.requests)) DB.requests = [];
+        DB.users.forEach(u => { u.id = String(u.id).replace(/[^\w-]/g, ''); });
+        if (!Array.isArray(DB.verses) || !DB.verses.length) DB.verses = JSON.parse(JSON.stringify(DEFAULT_VERSES));
+        if (!Array.isArray(DB.hadiths) || !DB.hadiths.length) DB.hadiths = JSON.parse(JSON.stringify(DEFAULT_HADITHS));
+        if (!DB.monthPrograms || typeof DB.monthPrograms !== 'object') DB.monthPrograms = JSON.parse(JSON.stringify(DEFAULT_MONTH_PROGRAMS));
+        if (typeof DB.dailyMessage !== 'string') DB.dailyMessage = '';
+        if (!DB.theme) DB.theme = { primary:'#0f7c80', dark:false };
+        if (!DB.settings) DB.settings = { groupName:'مسیر بندگی', competitiveMode:true, allowPublicChat:true };
+        delete DB.settings.adminCode; delete DB.settings.adminHash;
+        DB.users.forEach(u => { if (!u.records || typeof u.records !== 'object') u.records = {}; if (!u.role) u.role = 'member'; });
+        normalizeAdmins(DB);
+        DB.currentUserId = DB.users.some(u => u.id === meId) ? meId : null; if (DB.currentUserId) DB.activePanel = 'admin';
+        saveDB(); applyTheme();
+        if (DB.currentUserId) renderAll(); else goLogin();
+        toast('بازیابی انجام شد', '');
+      } catch(err){ toast('فایل معتبر نیست', ''); }
+    };
+    reader.readAsText(file); e.target.value = '';
+  });
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(DB, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `masir-bandegi-${dayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast('فایل پشتیبان ساخته شد', '');
+}
+
+/* ============ EDIT NAME ============ */
+function openEditNameModal(){
+  const me = currentUser(); if (!me) return;
+  if (me.role === 'admin'){ toast('نام مدیر ثابت است', ''); return; }
+  openModal({
+    title: 'ویرایش نام شما',
+    body: `<p class="text-sm muted" style="margin-bottom:10px">نام نمایشی خود را ویرایش کنید.</p><input type="text" class="input" id="editNameInput" value="${esc(me.name)}" maxlength="30" placeholder="نام جدید"><p class="text-xs muted mt-1">حداقل ۲ و حداکثر ۳۰ کاراکتر</p>`,
+    actions: [
+      { label: 'ذخیره', onClick: () => {
+        const n = ($('#editNameInput').value || '').trim();
+        if (!n || n.length < 2 || n.length > 30){ toast('نام باید ۲ تا ۳۰ حرف باشد', ''); return false; }
+        if (n === me.name){ toast('نام تغییر نکرده', ''); return false; }
+        if (DB.users.some(u => u.name === n && u.id !== me.id)){ toast('این نام قبلاً استفاده شده', ''); return false; }
+        const o = me.name; me.name = n; saveDB(); renderAll();
+        toast(`نام از «${o}» به «${n}» تغییر کرد`, '');
+      }},
+      { label: 'انصراف', variant: 'btn-secondary' }
+    ]
+  });
+}
+function openRenameUserModal(userId){
+  const me = currentUser();
+  const user = DB.users.find(u => u.id === userId);
+  if (!user || !canRenameUser(user)){ toast('اجازهٔ ویرایش ندارید', ''); return; }
+  const isSelf = user.id === me.id;
+  openModal({
+    title: isSelf ? 'ویرایش نام شما' : `ویرایش نام «${user.name}»`,
+    body: `<p class="text-sm muted" style="margin-bottom:10px">${isSelf ? 'نام نمایشی خود را ویرایش کنید.' : 'این نام در همه‌جا برای این کاربر اعمال می‌شود.'}</p><input type="text" class="input" id="renameUserInput" value="${esc(user.name)}" maxlength="30" placeholder="نام جدید"><p class="text-xs muted mt-1">حداقل ۲ و حداکثر ۳۰ کاراکتر</p>`,
+    actions: [
+      { label: 'ذخیره', onClick: () => {
+        const n = ($('#renameUserInput').value || '').trim();
+        if (!n || n.length < 2 || n.length > 30){ toast('نام باید ۲ تا ۳۰ حرف باشد', ''); return false; }
+        if (n === user.name){ toast('نام تغییر نکرده', ''); return false; }
+        if (DB.users.some(u => u.name === n && u.id !== user.id)){ toast('این نام قبلاً استفاده شده', ''); return false; }
+        const o = user.name; user.name = n; saveDB(); renderAll();
+        toast(`نام از «${o}» به «${n}» تغییر کرد`, '');
+      }},
+      { label: 'انصراف', variant: 'btn-secondary' }
+    ]
+  });
+}
+
+/* ============ ADMIN ACTIONS ============ */
+function openAddMember(){
+  const bs = p => `<div class="grid3"><select class="select" id="${p}D"></select><select class="select" id="${p}M"></select><select class="select" id="${p}Y"></select></div>`;
+  openModal({
+    title: 'افزودن عضو',
+    body: `<div class="grid2"><label class="fld"><span>نام</span><input class="input" id="amFirst" maxlength="30"></label><label class="fld"><span>نام خانوادگی</span><input class="input" id="amLast" maxlength="30"></label></div><label class="fld"><span>شماره موبایل</span><input class="input" id="amPhone" dir="ltr" inputmode="tel" placeholder="09123456789"></label><div class="fld"><span>تاریخ تولد (شمسی)</span>${bs('amB')}</div>`,
+    actions: [
+      { label: 'افزودن', onClick: () => {
+        const first = $('#amFirst').value.trim(), last = $('#amLast').value.trim(), phone = normPhone($('#amPhone').value), b = readBirth('amB');
+        if (first.length < 2 || last.length < 2){ toast('نام و نام خانوادگی را وارد کنید', ''); return false; }
+        if (!validPhone(phone)){ toast('شمارهٔ موبایل معتبر نیست', ''); return false; }
+        if (!birthOk(b)){ toast('تاریخ تولد را انتخاب کنید', ''); return false; }
+        if (DB.users.some(u => u.phone === phone)){ toast('این شماره قبلاً ثبت شده', ''); return false; }
+        DB.requests = DB.requests.filter(r => r.phone !== phone);
+        let n = 1; while (DB.users.some(u => u.id === 'u' + n)) n++;
+        const name = first + ' ' + last;
+        DB.users.push({ id: 'u' + n, first, last, name, phone, birth: b, role: 'member', joinDate: Date.now(), records: {}, lastRead: Date.now() });
+        addMessage('system', `عضو جدید «${name}» به گروه پیوست`, 'system'); saveDB(); renderAll(); toast('عضو افزوده شد', '');
+      }},
+      { label: 'انصراف', variant: 'btn-secondary' }
+    ]
+  });
+  fillBirth('amB');
+}
+function removeMember(userId){
+  const user = DB.users.find(u => u.id === userId);
+  if (!user || !canDeleteUser(user)){ toast('اجازهٔ حذف ندارید', ''); return; }
+  openModal({
+    title: 'حذف عضو',
+    body: `<p>آیا از حذف «${esc(user.name)}» و همهٔ داده‌هایش مطمئن هستید؟</p><p class="text-sm muted mt-1">این عمل قابل بازگشت نیست.</p>`,
+    actions: [
+      { label: 'حذف کن', variant: 'btn-danger', onClick: () => {
+        const latest = DB.users.find(u => u.id === userId);
+        if (!latest || !canDeleteUser(latest)){ toast('اجازهٔ حذف ندارید', ''); return false; }
+        DB.users = DB.users.filter(u => u.id !== userId);
+        addMessage('system', `عضو «${user.name}» از گروه خارج شد`, 'system');
+        saveDB(); renderAll(); toast('عضو حذف شد', '');
+      }},
+      { label: 'انصراف', variant: 'btn-secondary' }
+    ]
+  });
+}
+function addVerse(){ const ar = $('#a-verseAr').value.trim(); const f = $('#a-verseFa').value.trim(); const s = $('#a-verseSrc').value.trim(); if (!ar || !f){ toast('متن و ترجمه الزامی است', ''); return; } DB.verses.push({ ar, fa: f, src: s }); saveDB(); renderAdminContent(); toast('آیه افزوده شد', ''); }
+function removeVerse(i){ if (DB.verses.length <= 1){ toast('حداقل یک آیه', ''); return; } DB.verses.splice(i, 1); saveDB(); renderAdminContent(); toast('حذف شد', ''); }
+function addHadith(){ const t = $('#a-hadithText').value.trim(); const s = $('#a-hadithSrc').value.trim(); if (!t){ toast('متن الزامی است', ''); return; } DB.hadiths.push({ text: t, src: s }); saveDB(); renderAdminContent(); toast('حدیث افزوده شد', ''); }
+function removeHadith(i){ if (DB.hadiths.length <= 1){ toast('حداقل یک حدیث', ''); return; } DB.hadiths.splice(i, 1); saveDB(); renderAdminContent(); toast('حذف شد', ''); }
+function addMonthItem(){
+  const m = adminMonthSelected || 7;
+  const t = $('#a-monthItemTitle').value.trim();
+  const p = Math.max(1, Math.min(50, Number($('#a-monthItemPoints').value) || 5));
+  if (!t){ toast('عنوان وارد کنید', ''); return; }
+  if (!DB.monthPrograms[m]) DB.monthPrograms[m] = { name: HIJRI_MONTHS[m-1], items: [] };
+  if (!Array.isArray(DB.monthPrograms[m].items)) DB.monthPrograms[m].items = [];
+  DB.monthPrograms[m].items.push({ id: 'custom-month-' + uid(), title: t, points: p });
+  saveDB(); renderAdminContent(); toast('افزوده شد', '');
+}
+function removeMonthItem(i){ const m = adminMonthSelected || 7; if (!DB.monthPrograms[m] || !DB.monthPrograms[m].items) return; DB.monthPrograms[m].items.splice(i, 1); saveDB(); renderAdminContent(); toast('حذف شد', ''); }
+function saveDailyMessage(){ DB.dailyMessage = ($('#a-dailyMessage').value || '').trim(); saveDB(); toast(DB.dailyMessage ? 'ذخیره شد' : 'خالی شد', ''); }
+function addActivity(){ const t = $('#a-newActivity').value.trim(); const p = Math.max(1, Math.min(50, Number($('#a-newActivityPts').value) || 5)); if (!t){ toast('عنوان وارد کنید', ''); return; } DB.customActivities.push({ id: 'custom-' + uid(), title: t, points: p }); saveDB(); renderAdminContent(); toast('افزوده شد', ''); }
+function removeActivity(i){ DB.customActivities.splice(i, 1); saveDB(); renderAdminContent(); toast('حذف شد', ''); }
+function addEthic(){ const v = $('#a-newEthic').value.trim(); if (!v){ toast('نام وارد کنید', ''); return; } if (DB.ethics.includes(v)){ toast('قبلاً ثبت شده', ''); return; } DB.ethics.push(v); saveDB(); renderAdminContent(); toast('افزوده شد', ''); }
+function removeEthic(i){ DB.ethics.splice(i, 1); saveDB(); renderAdminContent(); toast('حذف شد', ''); }
+function setChallenge(){ const v = $('#a-newChallenge').value.trim(); if (!v){ toast('عنوان وارد کنید', ''); return; } DB.challenge = v; addMessage('system', `چالش جدید گروه: ${v}`, 'system'); saveDB(); renderAdminContent(); toast('ثبت شد', ''); }
+
+/* ============ THEME ============ */
+function applyTheme(){
+  const root = document.documentElement;
+  root.dataset.theme = DB.theme.dark ? 'dark' : 'light';
+  const loggedIn = isLoggedIn();
+  if (loggedIn && DB.activePanel === 'admin') document.body.classList.add('view-admin');
+  else document.body.classList.remove('view-admin');
+  const c = DB.theme.primary;
+  if (!loggedIn || DB.activePanel === 'member'){
+    root.style.setProperty('--primary', DB.theme.dark ? shade(c, 0.18) : c);
+    root.style.setProperty('--primary-dark', shade(c, -0.30));
+    root.style.setProperty('--primary-light', DB.theme.dark ? shade(c, -0.45) : shade(c, 0.88));
+    root.style.setProperty('--primary-glow', DB.theme.dark ? shade(c, -0.72) : shade(c, 0.72));
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', loggedIn && DB.activePanel === 'admin' ? '#0f766e' : c);
+  $$('.theme-dot').forEach(el => el.classList.toggle('active', el.dataset.color === c));
+}
+function renderThemeSwatches(){
+  const el = $('#m-themeSwatches'); if (!el) return;
+  el.innerHTML = THEME_COLORS.map(c => `<div class="theme-dot ${c === DB.theme.primary ? 'active' : ''}" data-color="${c}" style="background:${c}"></div>`).join('');
+}
+document.addEventListener('click', e => { const d = e.target.closest('.theme-dot'); if (!d) return; DB.theme.primary = d.dataset.color; saveDB(); applyTheme(); renderThemeSwatches(); toast('پوسته تغییر کرد', ''); });
+$('#themeBtn').onclick = () => { DB.theme.dark = !DB.theme.dark; saveDB(); applyTheme(); };
+$('#logoutBtn').onclick = (e) => { e.stopPropagation(); openModal({ title: 'خروج', body: '<p>از حساب کاربری خود خارج می‌شوید؟</p>', actions: [{ label: 'خروج', variant: 'btn-danger', onClick: logout },{ label: 'انصراف', variant: 'btn-secondary' }] }); };
+
+/* ============ DERIVED ============ */
+function refreshDerived(){
+  if (DB.activePanel === 'member'){
+    if (memberPage === 'home') renderMemberHome();
+    else if (memberPage === 'group') renderMemberGroup();
+    else if (memberPage === 'reports') renderMemberReports();
+    else if (memberPage === 'feedback') renderMemberFeedback();
+    renderTabs();
+  } else if (DB.activePanel === 'admin'){
+    if (adminPage === 'dashboard') renderAdminDashboard();
+    else if (adminPage === 'reports') renderAdminReports();
+    else if (adminPage === 'feedback') renderAdminFeedback();
+  }
+}
+
+/* ============ RENDER ALL ============ */
+function renderAll(){
+  if (!isLoggedIn()){ goLogin(); return; }
+  document.body.dataset.view = DB.activePanel;
+  $('#memberPanel').classList.toggle('hidden', DB.activePanel !== 'member');
+  $('#adminPanel').classList.toggle('hidden', DB.activePanel !== 'admin');
+  if (DB.activePanel === 'admin' && !isAdmin()){ DB.activePanel = 'member'; saveDB(); $('#memberPanel').classList.remove('hidden'); $('#adminPanel').classList.add('hidden'); }
+  applyTheme();
+  renderTopbar();
+  renderTabs();
+  if (DB.activePanel === 'member'){ $$('#memberPanel .page').forEach(p => p.classList.toggle('active', p.id === 'm-' + memberPage)); renderMemberPage(); }
+  else { $$('#adminPanel .page').forEach(p => p.classList.toggle('active', p.id === 'a-' + adminPage)); renderAdminPage(); }
+}
+
+/* ============ INIT ============ */
+fillBirth('rqB'); fillBirth('lgB');
+fillAdminSelect();
+setInterval(() => { if (isLoggedIn() || $('#loginScreen').classList.contains('hidden') || $('#pendingView').classList.contains('hidden')) return; DB = loadDB(); renderPending(); }, 2500);
+initStorageBanner();
+applyTheme();
+
+if (DB.currentUserId && DB.users.some(u => u.id === DB.currentUserId)){
+  $('#loginScreen').classList.add('hidden');
+  $('#appShell').classList.remove('hidden');
+  renderAll();
+  toast(`خوش برگشتی ${currentUser().name}`, '');
+} else { goLogin(); }
+
+let lastDay = dayKey();
+setInterval(() => { const k = dayKey(); if (k !== lastDay){ lastDay = k; if (isLoggedIn()) renderAll(); toast('روز جدیدی آغاز شد ', ''); } }, 60000);
+
+
+/* ============ تصویرهای متحرک ============ */
+const svgArt = body => `<svg viewBox="0 0 80 68" aria-hidden="true">${body}</svg>`;
+const bookArt = cover => svgArt(`<circle class="a-glow" cx="40" cy="24" r="22" fill="#ffd978"/><g class="a-float"><path d="M6 26Q23 18 40 28Q57 18 74 26V52Q57 45 40 55Q23 45 6 52Z" fill="${cover}"/><path d="M10 24Q25 17 40 27V51Q25 42 10 48ZM70 24Q55 17 40 27V51Q55 42 70 48Z" fill="#fffaf0"/><path class="a-page" d="M40 27Q53 17 68 23V46Q53 41 40 51Z" fill="#fdf0cf"/><path d="M16 29l18 4M16 35l18 4M46 33l18-4M46 39l18-4" stroke="#b8933f" stroke-width="1.5"/></g><path d="M22 66L52 50M58 66L28 50" stroke="#a9742f" stroke-width="4" stroke-linecap="round"/>`);
+const ART = {
+  quran: bookArt('#0f7c80'),
+  dua: bookArt('#d99a2b'),
+  lantern: svgArt(`<g class="a-swing"><path d="M40 0V14" stroke="#e0a93b" stroke-width="2"/><circle class="a-glow" cx="40" cy="36" r="24" fill="#ffd978"/><path d="M30 22L40 12L50 22L56 38L48 56H32L24 38Z" fill="#e0a93b"/><path d="M33 26H47L50 38L45 50H35L30 38Z" fill="#fff3c4"/></g>`),
+  tasbih: svgArt(`<g class="a-swing"><circle cx="40" cy="28" r="20" fill="none" stroke="#e0a93b" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 10.5"/><path d="M40 48v14m-5 0h10" stroke="#0f7c80" stroke-width="4"/></g>`)
+};
+function decorate(){
+  $$('.hero').forEach(h => { if (!h.querySelector('.hero-art')) h.insertAdjacentHTML('beforeend', ART.quran.replace('<svg', '<svg class="hero-art" style="position:absolute"')); });
+  $$('.card-title .emoji:empty').forEach(el => {
+    const t = el.parentElement.textContent;
+    const k = /قرآن/.test(t) ? 'quran' : /دعا|زیارت/.test(t) ? 'dua' : /ذکر|تسبیح/.test(t) ? 'tasbih' : /نماز|اخلاق|مستحب/.test(t) ? 'lantern' : '';
+    if (k) el.innerHTML = ART[k];
+  });
+}
+$('.gate-brand').insertAdjacentHTML('afterend', `<div class="gate-icons">${ART.quran}${ART.lantern}${ART.dua}</div>`);
+new MutationObserver(decorate).observe($('#appShell'), { childList:true, subtree:true });
+decorate();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+window.addEventListener('error', e => console.error(e.error));
+</script>
+
+<style>
+.pbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pbtns button,.chip{font-family:inherit;border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:8px 12px;cursor:pointer;transition:transform .15s}
+.pbtns button.on,.chip.on{background:var(--primary);border-color:var(--primary);color:#fff;animation:pop .35s}
+.pbtns button:active,.chip:active,.btn:active{transform:scale(.92)}
+.prayer-item{flex-wrap:wrap;gap:8px}
+#m-days{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px}#m-days .chip{white-space:nowrap}
+.locked{opacity:.55}
+#banners{position:sticky;top:var(--top-h);z-index:55;height:clamp(110px,22vh,190px);margin:8px;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #0003;background:var(--card)}
+#banners:empty{display:none}
+#banners figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s}
+#banners figure.show{opacity:1}
+#banners img{width:100%;height:100%;object-fit:cover;animation:zoom 9s ease-in-out infinite alternate}
+#banners figcaption{position:absolute;bottom:0;right:0;left:0;padding:18px 12px 8px;color:#fff;background:linear-gradient(transparent,#000b)}
+.card{border-radius:20px;animation:rise .45s both}
+.hero{background-size:220% 220%!important;animation:flow 8s ease infinite alternate}
+.check-item.checked{animation:pop .35s}
+#big{position:fixed;left:12px;bottom:84px;z-index:90;width:46px;height:46px}
+.spark{position:fixed;z-index:999;pointer-events:none;width:9px;height:9px;border-radius:3px;animation:fly .8s ease-out forwards}
+.mbtn{margin-inline-start:6px;padding:4px 10px;font-size:12px}
+.stack{display:flex;flex-direction:column;gap:8px}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes flow{to{background-position:100% 100%}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<script>
+let selDay = dayKey(), slide = 0;
+function selKey(){ return selDay; }
+function party(el){ const b = el.getBoundingClientRect(); for (let i = 0; i < 14; i++){ const p = document.createElement('i'); p.className = 'spark'; p.style.cssText = `left:${b.left+b.width/2}px;top:${b.top}px;background:hsl(${i*26},85%,55%);--x:${Math.random()*140-70}px;--y:${Math.random()*-110+30}px`; document.body.appendChild(p); setTimeout(() => p.remove(), 800); } }
+document.addEventListener('change', e => { if (e.target.matches('#m-today input[type=checkbox]') && e.target.checked) party(e.target.closest('label')); });
+const dayAt = i => { const d = new Date(); d.setDate(d.getDate() - i); return d; };
+/* open: today and the two days before (48 hours after a day ends) */
+function isOpen(k){ const u = currentUser(); return [0,1,2].some(i => dayKey(dayAt(i)) === k) || !!(u.unlocked && u.unlocked[k] > Date.now()); }
+
+/* audio is kept in IndexedDB */
+function idb(mode, fn){ return new Promise((res, rej) => { const o = indexedDB.open('mb_audio', 1); o.onupgradeneeded = () => o.result.createObjectStore('a'); o.onerror = () => rej(o.error); o.onsuccess = () => { const t = o.result.transaction('a', mode), q = fn(t.objectStore('a')); t.oncomplete = () => res(q.result); t.onerror = () => rej(t.error); }; }); }
+async function openAmal(id){ const m = (DB.amalMedia || {})[id]; if (!m) return; openModal({ title: m.title, body: `<div style="white-space:pre-wrap;line-height:2.2;max-height:50vh;overflow:auto">${esc(m.text || '')}</div><div id="amalAudio"></div>`, actions: [] });
+  if (m.audio){ try { const f = await idb('readonly', s => s.get(id)); if (f){ const a = document.createElement('audio'); a.controls = true; a.src = URL.createObjectURL(f); a.style.width = '100%'; $('#amalAudio').appendChild(a); } } catch(e){ toast('صوت باز نشد', ''); } } }
+
+const basePage = renderMemberPage;
+renderMemberPage = function(){
+  if (['prayer','worship','ethics'].includes(memberPage)) memberPage = 'today';
+  if (memberPage !== 'today') return basePage();
+  const u = currentUser();
+  $('#m-days').innerHTML = [0,1,2,3,4,5,6].map(i => { const d = dayAt(i), k = dayKey(d); return `<button type="button" class="chip ${k === selDay ? 'on' : ''}" onclick="selDay='${k}';renderMemberPage()">${isOpen(k) ? '' : '🔒 '}${i === 0 ? 'امروز' : i === 1 ? 'دیروز' : prettyDate(d)}</button>`; }).join('') + `<button type="button" class="chip" onclick="reminder()">⏰ یادآور</button>`;
+  renderMemberPrayer(); renderMemberWorship(); renderMemberEthics();
+  const list = $('#m-worship .check-list'), count = {};
+  Object.values(u.records).forEach(r => Object.keys(r.extras || {}).forEach(id => count[id] = (count[id] || 0) + 1));
+  const idOf = el => el.querySelector('input').dataset.extra;
+  const items = [...list.children].sort((a,b) => (count[idOf(b)] || 0) - (count[idOf(a)] || 0));
+  const more = document.createElement('details'); more.innerHTML = '<summary class="chip" style="display:inline-block;margin-top:8px">بیشتر…</summary><div class="check-list"></div>';
+  let n = 0; items.forEach(el => { const id = idOf(el); if (id.startsWith('custom') || el.classList.contains('checked') || n++ < 5) list.appendChild(el); else more.lastChild.appendChild(el); });
+  if (more.lastChild.children.length) list.after(more);
+  $$('#m-worship input[data-extra]').forEach(c => { if ((DB.amalMedia || {})[c.dataset.extra]) c.parentElement.insertAdjacentHTML('beforeend', `<button type="button" class="chip mbtn" onclick="event.preventDefault();openAmal('${c.dataset.extra}')">📖 متن و صوت</button>`); });
+  if (!isOpen(selDay)){ $$('#m-prayer button[data-prayer], #m-worship input, #m-ethics input').forEach(x => x.disabled = true); ['#m-prayer','#m-worship','#m-ethics'].forEach(q => $(q).classList.add('locked')); $('#m-days').insertAdjacentHTML('beforeend', '<span class="chip">مهلت این روز تمام شده؛ از مدیر بخواهید باز کند</span>'); }
+  else ['#m-prayer','#m-worship','#m-ethics'].forEach(q => $(q).classList.remove('locked'));
+};
+function reminder(){ openModal({ title: 'یادآور روزانه', body: '<p>ساعت را انتخاب کنید. فایل را باز کنید و به تقویم گوشی اضافه کنید.</p><input type="time" class="input" id="remT" value="21:00">', actions: [] });
+  $('#remT').insertAdjacentHTML('afterend', '<button type="button" class="btn" style="margin-top:8px" onclick="saveReminder()">ساخت یادآور</button>'); }
+function saveReminder(){ const t = ($('#remT').value || '21:00').replace(':',''), d = new Date(), day = `${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}`;
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//masir//fa','BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+day+'T000000Z','DTSTART:'+day+'T'+t+'00','RRULE:FREQ=DAILY','SUMMARY:مسیر بندگی: ثبت اعمال امروز','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:ثبت اعمال','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' })); a.download = 'yadavar.ics'; a.click(); closeModal(); }
+
+/* banners: up to 3, no close button */
+const liveBanners = () => (DB.banners || []).filter(b => !b.until || b.until > Date.now());
+let bannerSig = null;
+function drawBanners(){ const box = $('#banners'), list = isLoggedIn() ? liveBanners() : [], sig = list.map(b => b.id).join();
+  if (sig !== bannerSig){ bannerSig = sig; box.innerHTML = list.map(b => `<figure><img src="${b.img}" alt="">${b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : ''}</figure>`).join(''); }
+  [...box.children].forEach((f,i) => f.classList.toggle('show', i === slide % box.children.length)); }
+$('.topbar').insertAdjacentHTML('afterend', '<div id="banners"></div>');
+setInterval(() => { slide++; drawBanners(); }, 5000);
+
+/* admin: one place for adding */
+$('#a-requests').insertAdjacentHTML('beforebegin', '<section id="a-quick" class="page"></section>');
+const baseAdmin = renderAdminPage;
+renderAdminPage = function(){ if (adminPage !== 'quick') return baseAdmin(); if (!isAdmin()) return;
+  const months = HIJRI_MONTHS.map((m,i) => `<option value="${i+1}">فقط ماه ${m}</option>`).join('');
+  const all = [...MUSTAHAB, ...DB.customActivities, ...Object.values(DB.monthPrograms).flatMap(p => p.items || [])];
+  $('#a-quick').innerHTML = `
+  <div class="card stack"><div class="card-title">➕ افزودن عمل</div>
+    <select class="select" id="q-old"><option value="">عمل جدید</option>${all.map(x => `<option value="${x.id}">متن و صوت برای: ${esc(x.title)}</option>`).join('')}</select>
+    <input class="input" id="q-title" placeholder="نام عمل جدید">
+    <select class="select" id="q-month"><option value="">همیشه</option>${months}</select>
+    <input class="input" type="number" id="q-pts" value="5" min="1" max="50" aria-label="امتیاز">
+    <textarea class="textarea" id="q-text" rows="4" placeholder="متن دعا یا مناجات (اختیاری)"></textarea>
+    <label>صوت (اختیاری) <input type="file" id="q-audio" accept="audio/*"></label>
+    <button class="btn" onclick="quickAdd()">ذخیره</button></div>
+  <div class="card stack"><div class="card-title">🖼 عکس‌های بالای صفحه (تا ۳ عدد)</div>
+    ${(DB.banners || []).map(b => `<div class="mini-row"><img src="${b.img}" alt="" style="width:64px;height:40px;object-fit:cover"><span>${b.until ? (b.until > Date.now() ? 'تا ' + formatDateTime(b.until) : 'تمام شده') : 'بدون پایان'}</span><button class="btn btn-sm btn-danger" onclick="delBanner('${b.id}')">برداشتن</button></div>`).join('')}
+    <input type="file" id="q-img" accept="image/*"><input class="input" id="q-cap" placeholder="توضیح (اختیاری)">
+    <label>چند روز بماند؟ (خالی = تا وقتی بردارید) <input class="input" type="number" id="q-days" min="1"></label>
+    <button class="btn" onclick="addBanner()">گذاشتن عکس</button></div>
+  <div class="card stack"><div class="card-title">🔓 باز کردن روز بسته‌شده (۴۸ ساعت)</div>
+    <select class="select" id="q-user">${DB.users.map(u => `<option value="${u.id}">${esc(u.name || ((u.firstName || '') + ' ' + (u.lastName || '')))}</option>`).join('')}</select>
+    <select class="select" id="q-day">${Array.from({length:28}, (_,i) => `<option value="${dayKey(dayAt(i+3))}">${prettyDate(dayAt(i+3))}</option>`).join('')}</select>
+    <button class="btn" onclick="unlockDay()">باز کن</button></div>`;
+};
+async function quickAdd(){ const old = $('#q-old').value, t = $('#q-title').value.trim(), m = Number($('#q-month').value), text = $('#q-text').value.trim(), f = $('#q-audio').files[0];
+  if (!old && !t) return toast('نام عمل را بنویسید', '');
+  const id = old || 'custom-' + uid();
+  DB.amalMedia = DB.amalMedia || {}; const prev = DB.amalMedia[id] || {};
+  if (f){ try { await idb('readwrite', s => s.put(f, id)); } catch(e){ return toast('صوت ذخیره نشد', ''); } }
+  if (!old){ const item = { id, title: t, points: Math.max(1, Math.min(50, Number($('#q-pts').value) || 5)) };
+    if (!m) DB.customActivities.push(item); else { if (!DB.monthPrograms[m]) DB.monthPrograms[m] = { name: HIJRI_MONTHS[m-1], items: [] }; DB.monthPrograms[m].items.push(item); } }
+  if (text || f) DB.amalMedia[id] = { title: old ? $('#q-old').selectedOptions[0].text.replace('متن و صوت برای: ', '') : t, text: text || prev.text || '', audio: !!f || !!prev.audio };
+  saveDB(); renderAdminPage(); toast('ذخیره شد', ''); }
+function addBanner(){ const f = $('#q-img').files[0]; DB.banners = liveBanners();
+  if (!f) return toast('عکس را انتخاب کنید', ''); if (DB.banners.length >= 3) return toast('اول یکی از سه عکس را بردارید', '');
+  const cap = $('#q-cap').value.trim(), days = Number($('#q-days').value);
+  const done = img => { DB.banners.push({ id: uid(), img, cap, until: days > 0 ? Date.now() + days*864e5 : 0 }); saveDB(); drawBanners(); renderAdminPage(); toast('گذاشته شد', ''); };
+  const rd = new FileReader(); rd.onload = () => { if (f.type === 'image/gif'){ if (f.size > 700000) return toast('گیف باید کمتر از ۷۰۰ کیلوبایت باشد', ''); return done(rd.result); }
+    const im = new Image(); im.onload = () => { const k = Math.min(1, 900/im.width), c = document.createElement('canvas'); c.width = im.width*k; c.height = im.height*k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); done(c.toDataURL('image/jpeg', .72)); }; im.onerror = () => toast('این عکس باز نشد', ''); im.src = rd.result; };
+  rd.readAsDataURL(f); }
+function delBanner(id){ DB.banners = DB.banners.filter(b => b.id !== id); saveDB(); drawBanners(); renderAdminPage(); }
+function unlockDay(){ const u = DB.users.find(x => x.id === $('#q-user').value); if (!u) return; u.unlocked = u.unlocked || {}; u.unlocked[$('#q-day').value] = Date.now() + 48*36e5; saveDB(); toast('باز شد', ''); }
+
+ICON.today = ICON.prayer; ICON.quick = ICON.content;
+document.body.insertAdjacentHTML('beforeend', '<button type="button" id="big" class="chip" aria-label="بزرگ کردن نوشته">A+</button>');
+$('#big').onclick = () => { const r = document.documentElement.style; r.zoom = r.zoom === '1.15' ? '1' : '1.15'; };
+if (isLoggedIn()) renderAll();
+drawBanners();
+</script>
+
+<script>
+const pwOf = (v) => hashCode('member:' + v);
+const passField = (id, label) => `<label class="fld"><span>${label}</span><input id="${id}" type="password" class="input" dir="ltr" maxlength="30" placeholder="حداقل ۴ حرف یا عدد"></label>`;
+$('#rqBD').closest('.fld').insertAdjacentHTML('afterend', passField('rqPass', 'یک رمز برای خودتان بگذارید'));
+const lgBirth = $('#lgBD').closest('.fld');
+lgBirth.insertAdjacentHTML('beforebegin', passField('lgPass', 'رمز') + '<button type="button" class="chip" id="forgot">رمزم را فراموش کرده‌ام</button><div id="resetBox" class="stack hidden"></div>');
+$('#resetBox').append(lgBirth);
+$('#resetBox').insertAdjacentHTML('beforeend', passField('lgNew', 'رمز جدید') + '<button type="button" class="cta" onclick="requestReset()">ارسال درخواست به مدیر</button>');
+$('#forgot').onclick = () => $('#resetBox').classList.toggle('hidden');
+
+const baseSubmit = submitRequest;
+submitRequest = function(){
+  const p = $('#rqPass').value.trim(), phone = normPhone($('#rqPhone').value);
+  if (p.length < 4) return toast('رمز باید حداقل ۴ حرف یا عدد باشد', '');
+  baseSubmit();
+  const r = DB.requests.find(x => x.phone === phone && x.status === 'pending');
+  if (r && r.id === getPendingId()){ r.pwHash = pwOf(p); saveDB(); $('#rqPass').value = ''; }
+};
+const baseApprove = approveRequest;
+approveRequest = function(id){
+  const r = DB.requests.find(x => x.id === id), hash = r && r.pwHash, phone = r && r.phone;
+  baseApprove(id);
+  const u = DB.users.find(x => x.phone === phone);
+  if (u && hash && !DB.requests.some(x => x.id === id)){ u.pwHash = hash; saveDB(); }
+};
+loginMember = function(){
+  DB = loadDB();
+  const phone = normPhone($('#lgPhone').value), p = $('#lgPass').value.trim();
+  if (!validPhone(phone)) return toast('شمارهٔ موبایل معتبر نیست', '');
+  const u = DB.users.find(x => x.phone === phone);
+  if (!u){ const r = DB.requests.find(x => x.phone === phone);
+    if (r && r.pwHash === pwOf(p)){ setPendingId(r.id); return showLoginForm('pending'); }
+    return toast('شماره یا رمز درست نیست', ''); }
+  if (isAdmin(u)) return toast('این حساب مدیر است؛ از «ورود مدیران» وارد شوید', '');
+  if (!u.pwHash) return toast('هنوز رمز ندارید؛ «رمزم را فراموش کرده‌ام» را بزنید و رمز بسازید', '');
+  if (u.pwHash !== pwOf(p)) return toast('شماره یا رمز درست نیست', '');
+  $('#lgPass').value = ''; doLogin(u);
+};
+function requestReset(){
+  DB = loadDB();
+  const phone = normPhone($('#lgPhone').value), b = readBirth('lgB'), p = $('#lgNew').value.trim();
+  if (!validPhone(phone) || !birthOk(b)) return toast('شماره و تاریخ تولد را کامل وارد کنید', '');
+  if (p.length < 4) return toast('رمز جدید باید حداقل ۴ حرف یا عدد باشد', '');
+  const u = DB.users.find(x => x.phone === phone);
+  if (!u || isAdmin(u) || !sameBirth(u.birth, b)) return toast('شماره یا تاریخ تولد درست نیست', '');
+  const r = { id: uid(), userId: u.id, hash: pwOf(p), time: Date.now(), status: 'pending' };
+  DB.resets = (DB.resets || []).filter(x => x.userId !== u.id); DB.resets.push(r); saveDB();
+  Storage.set('masir-reset', r.id); $('#lgNew').value = ''; $('#resetBox').classList.add('hidden');
+  toast('درخواست برای مدیر فرستاده شد؛ بعد از تأیید وارد می‌شوید', '');
+}
+setInterval(() => {
+  const id = String(Storage.get('masir-reset') || '').replace(/"/g, '');
+  if (!id || isLoggedIn()) return;
+  const d = loadDB(), r = (d.resets || []).find(x => x.id === id);
+  if (r && r.status === 'pending') return;
+  Storage.set('masir-reset', '');
+  const u = r && d.users.find(x => x.id === r.userId);
+  if (u){ DB = d; doLogin(u); } else toast('درخواست رمز جدید تأیید نشد', '');
+}, 3000);
+function decideReset(id, ok){
+  if (!isAdmin()) return;
+  const r = (DB.resets || []).find(x => x.id === id); if (!r) return;
+  const u = DB.users.find(x => x.id === r.userId);
+  if (ok && u){ u.pwHash = r.hash; r.status = 'ok'; } else DB.resets = DB.resets.filter(x => x.id !== id);
+  saveDB(); renderAll(); toast(ok ? 'رمز جدید تأیید شد' : 'رد شد', '');
+}
+const baseReqs = renderAdminRequests;
+renderAdminRequests = function(){
+  baseReqs();
+  const list = (DB.resets || []).filter(r => r.status === 'pending');
+  $('#a-requests').insertAdjacentHTML('afterbegin', `<div class="card stack"><div class="card-title">درخواست رمز جدید</div>${list.map(r => { const u = DB.users.find(x => x.id === r.userId); return u ? `<div class="mini-row"><span>${esc(u.name)} <small dir="ltr">${fa(esc(u.phone))}</small></span><span><button class="btn btn-sm" onclick="decideReset('${r.id}',true)">تأیید</button> <button class="btn btn-sm btn-danger" onclick="decideReset('${r.id}',false)">رد</button></span></div>` : ''; }).join('') || '<p class="muted">درخواستی نیست</p>'}</div>`);
+};
+if (isLoggedIn()) renderAll();
+// همگام‌سازی اولیه و تازه‌سازی دوره‌ای داده‌های مشترک
+mbInitCloud();
+setInterval(async()=>{ if(!mbSupabase || !mbCloudReady || mbCloudBusy) return; try { const fresh=await mbPullCloud(); const active=document.activeElement, typing=active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName); const localId=DB.currentUserId; DB=fresh; if(!DB.currentUserId && localId && DB.users.some(u=>u.id===localId)) DB.currentUserId=localId; if(!typing){ if(isLoggedIn()) renderAll(); else { goLogin(); renderPending(); } } } catch(e){ console.warn('Cloud refresh failed:',e); } },12000);
+</script>
+</body>
+</html>
